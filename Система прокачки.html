@@ -1,0 +1,3680 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прокачка персонажа в реальной жизни</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+    <style>
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #00c9ff;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f0f0f0;
+            --success: #00c853;
+            --warning: #ffab00;
+            --danger: #ff1744;
+            --card-bg: rgba(30, 30, 46, 0.7);
+            --progress-bg: rgba(255, 255, 255, 0.1);
+            --glow: 0 0 10px rgba(0, 201, 255, 0.5);
+            --weekly-quest-glow: 0 0 15px rgba(255, 165, 0, 0.7);
+            --mandatory-quest: rgba(255, 50, 50, 0.3);
+            --sunday-bonus: rgba(255, 215, 0, 0.2);
+            --gold: #ffd700;
+            --coin-color: #ffd700;
+            --common: #9e9e9e;
+            --rare: #2196f3;
+            --epic: #9c27b0;
+            --legendary: #ff5722;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            padding: 12px;
+            overflow-x: hidden;
+            position: relative;
+            font-size: 16px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .watermark {
+            position: fixed;
+            bottom: 12px;
+            right: 12px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.3);
+            z-index: 1;
+        }
+        
+        .watermark a {
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .watermark a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 15px;
+            margin-bottom: 25px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+            color: var(--accent);
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, var(--accent), #0095ff);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 4px 12px rgba(0, 201, 255, 0.4);
+            display: inline-block;
+            min-width: 220px;
+            margin: 5px;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 201, 255, 0.6);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section.sunday {
+            background: var(--sunday-bonus);
+            border: 2px solid gold;
+            animation: sunday-pulse 3s infinite;
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+            text-align: center;
+            color: var(--accent);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .level-container {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .level {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ff8a00, #ff0080);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: pulse 2s infinite;
+        }
+        
+        .level-tooltip {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        
+        .level-container:hover .level-tooltip {
+            opacity: 1;
+        }
+        
+        .level-progress-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            margin: 0 auto 10px;
+        }
+        
+        .level-progress-bar-container {
+            flex: 1;
+            background: var(--progress-bg);
+            height: 14px;
+            border-radius: 7px;
+            overflow: hidden;
+            position: relative;
+            max-width: 400px;
+            cursor: pointer;
+        }
+        
+        .level-progress-bar {
+            height: 100%;
+            border-radius: 7px;
+            background: linear-gradient(to right, #ff8a00, #ff0080);
+            transition: width 0.5s ease;
+        }
+        
+        .attributes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        
+        .attribute-card {
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .attribute-card.highlight {
+            animation: highlight 1.5s ease-out;
+        }
+        
+        .attribute-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--glow);
+        }
+        
+        .attribute-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        .attribute-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        .attribute-value {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .progress-container {
+            background: var(--progress-bg);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .strength .progress-bar { background: linear-gradient(to right, #ff416c, #ff4b2b); }
+        .agility .progress-bar { background: linear-gradient(to right, #56ab2f, #a8e063); }
+        .perception .progress-bar { background: linear-gradient(to right, #2193b0, #6dd5ed); }
+        .stamina .progress-bar { background: linear-gradient(to right, #834d9b, #d04ed6); }
+        .intelligence .progress-bar { background: linear-gradient(to right, #00c9ff, #92fe9d); }
+        
+        .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .achievement-card {
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .achievement-card.locked {
+            filter: grayscale(1) brightness(0.5);
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--glow);
+        }
+        
+        .achievement-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--warning);
+        }
+        
+        .achievement-title {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+        
+        .achievement-desc {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+        
+        .achievement-progress {
+            height: 8px;
+            background: var(--progress-bg);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .achievement-progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #ff8a00, #ff0080);
+        }
+        
+        .locked-label {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.6);
+            color: var(--warning);
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .quests-section {
+            scroll-margin-top: 70px;
+        }
+        
+        .quests-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .quests-title-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .replace-quest-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--accent);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        
+        .replace-quest-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: rotate(90deg);
+        }
+        
+        .replace-quest-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .quests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        
+        .quest-card {
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 12px;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .mandatory-quest {
+            background: var(--mandatory-quest);
+            border: 1px solid rgba(255, 50, 50, 0.6);
+        }
+        
+        .quest-card.completed {
+            animation: fadeOut 0.5s forwards;
+        }
+        
+        .quest-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--glow);
+        }
+        
+        .quest-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+        
+        .mandatory-label {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--danger);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .quest-desc {
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+        
+        .quest-reward {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            color: var(--success);
+            font-size: 0.9rem;
+        }
+        
+        .quest-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .quest-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 8px rgba(37, 117, 252, 0.7);
+        }
+        
+        .quest-btn.completed {
+            background: var(--success);
+            cursor: default;
+        }
+        
+        .timer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1rem;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+        }
+        
+        .timer span {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .weekly-quest-section {
+            margin-top: 30px;
+        }
+        
+        .weekly-quest-card {
+            background: rgba(40, 30, 60, 0.8);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+            border: 2px solid var(--warning);
+            transition: all 0.3s ease;
+        }
+        
+        .weekly-quest-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--weekly-quest-glow);
+        }
+        
+        .weekly-quest-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--warning);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .weekly-quest-title i {
+            font-size: 1.8rem;
+        }
+        
+        .weekly-quest-desc {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .weekly-quest-reward {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: var(--warning);
+            font-size: 1.1rem;
+        }
+        
+        .weekly-quest-btn {
+            background: linear-gradient(to right, #ff8a00, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .weekly-quest-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 12px rgba(255, 140, 0, 0.7);
+        }
+        
+        .weekly-quest-btn.completed {
+            background: var(--success);
+            cursor: default;
+        }
+        
+        .weekly-timer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border: 1px solid var(--warning);
+        }
+        
+        .weekly-timer span {
+            color: var(--warning);
+            font-weight: bold;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: var(--darker);
+            border-radius: 16px;
+            padding: 25px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .modal-text {
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .modal-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .modal-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--light);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .modal-option:hover {
+            background: var(--accent);
+            color: var(--dark);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            background: linear-gradient(to right, #ff8a00, #ff0080);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        
+        .profession-indicator {
+            display: inline-block;
+            background: linear-gradient(to right, #00c9ff, #92fe9d);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 25px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+        }
+        
+        .copyright {
+            margin-top: 8px;
+        }
+        
+        .copyright a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .copyright a:hover {
+            text-decoration: underline;
+        }
+        
+        .sunday-notice {
+            background: linear-gradient(45deg, #ffd700, #ff8c00);
+            color: #000;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            animation: sunday-pulse 3s infinite;
+        }
+        
+        .completed-all {
+            background: rgba(0, 200, 83, 0.2);
+            border: 1px solid var(--success);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+        
+        .week-report {
+            background: rgba(0, 201, 255, 0.2);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .week-report h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .week-report ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        .week-report li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .week-report li::before {
+            content: "•";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+        
+        .glowing {
+            animation: progress-glow 1.5s infinite alternate;
+        }
+        
+        .rotating {
+            animation: rotate 1s ease-out;
+        }
+        
+        .replace-mode .quest-card {
+            cursor: pointer;
+            transform: scale(0.98);
+        }
+        
+        .replace-mode .quest-card:hover {
+            transform: scale(1);
+            box-shadow: 0 0 15px var(--warning);
+        }
+        
+        .coin {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #ffd700, #ff9800);
+            border-radius: 50%;
+            margin-left: 5px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 20px;
+            font-size: 12px;
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.8);
+        }
+        
+        .coin-icon {
+            color: var(--coin-color);
+            font-weight: bold;
+            margin: 0 2px;
+        }
+        
+        .wallet {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(30, 30, 46, 0.8);
+            border-radius: 20px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+            z-index: 10;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+        }
+        
+        .coin-tooltip {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        
+        .wallet:hover .coin-tooltip {
+            opacity: 1;
+        }
+        
+        .shop-section {
+            margin-top: 30px;
+        }
+        
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        
+        .shop-item {
+            background: rgba(30, 30, 50, 0.8);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .shop-item.common {
+            border: 2px solid var(--common);
+        }
+        
+        .shop-item.rare {
+            border: 2px solid var(--rare);
+        }
+        
+        .shop-item.epic {
+            border: 2px solid var(--epic);
+        }
+        
+        .shop-item.legendary {
+            border: 2px solid var(--legendary);
+        }
+        
+        .shop-item.common:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(158, 158, 158, 0.4);
+        }
+        
+        .shop-item.rare:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.6);
+        }
+        
+        .shop-item.epic:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(156, 39, 176, 0.8);
+        }
+        
+        .shop-item.legendary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.9);
+        }
+        
+        .god-discipline {
+            animation: god-glow 2s infinite;
+            border: 2px solid gold;
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        @keyframes common-glow {
+            0% { box-shadow: 0 0 5px var(--common); }
+            50% { box-shadow: 0 0 10px var(--common); }
+            100% { box-shadow: 0 0 5px var(--common); }
+        }
+        
+        @keyframes rare-glow {
+            0% { box-shadow: 0 0 5px var(--rare); }
+            50% { box-shadow: 0 0 15px var(--rare); }
+            100% { box-shadow: 0 0 5px var(--rare); }
+        }
+        
+        @keyframes epic-glow {
+            0% { box-shadow: 0 0 5px var(--epic); }
+            50% { box-shadow: 0 0 20px var(--epic); }
+            100% { box-shadow: 0 0 5px var(--epic); }
+        }
+        
+        @keyframes legendary-glow {
+            0% { box-shadow: 0 0 5px var(--legendary); }
+            50% { box-shadow: 0 0 25px var(--legendary); }
+            100% { box-shadow: 0 0 5px var(--legendary); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes progress-glow {
+            0% { box-shadow: 0 0 5px var(--accent); }
+            100% { box-shadow: 0 0 15px var(--accent); }
+        }
+        
+        @keyframes highlight {
+            0% { box-shadow: 0 0 0 0 rgba(0, 201, 255, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 201, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 201, 255, 0); }
+        }
+        
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateY(-15px); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes sunday-pulse {
+            0% { box-shadow: 0 0 5px gold; }
+            50% { box-shadow: 0 0 20px gold; }
+            100% { box-shadow: 0 0 5px gold; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes coin-spin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        @keyframes god-glow {
+            0% { box-shadow: 0 0 5px gold, 0 0 10px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 20px gold, 0 0 30px rgba(255, 215, 0, 0.8); }
+            100% { box-shadow: 0 0 5px gold, 0 0 10px rgba(255, 215, 0, 0.5); }
+        }
+        
+        @keyframes fly-coin {
+            0% { 
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% { 
+                transform: translate(var(--tx), var(--ty)) scale(0.1);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes level-up {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); text-shadow: 0 0 20px var(--accent); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes chest-open {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float-coin {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        #notifications-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 300px;
+        }
+        
+        .notification {
+            background: rgba(30, 30, 46, 0.9);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border-left: 4px solid var(--accent);
+            transform: translateX(100%);
+            animation: slideIn 0.3s forwards, fadeOut 0.5s forwards 3s;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .notification.success {
+            border-left-color: var(--success);
+        }
+        
+        .notification.warning {
+            border-left-color: var(--warning);
+        }
+        
+        .notification.danger {
+            border-left-color: var(--danger);
+        }
+        
+        .notification.info {
+            border-left-color: var(--accent);
+        }
+        
+        .notification .notification-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .notification .notification-content {
+            font-size: 0.9rem;
+        }
+        
+        @keyframes slideIn {
+            to { transform: translateX(0); }
+        }
+        
+        #events-section {
+            margin-top: 30px;
+        }
+        
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(20, 20, 40, 0.5);
+            border-radius: 8px;
+        }
+        
+        .event-item {
+            padding: 12px;
+            background: rgba(30, 30, 50, 0.7);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 3px solid var(--accent);
+            animation: fadeIn 0.3s;
+        }
+        
+        .event-item.success {
+            border-left-color: var(--success);
+        }
+        
+        .event-item.warning {
+            border-left-color: var(--warning);
+        }
+        
+        .event-item.danger {
+            border-left-color: var(--danger);
+        }
+        
+        .event-item .event-icon {
+            font-size: 1.2rem;
+            min-width: 25px;
+            text-align: center;
+        }
+        
+        .event-item .event-content {
+            flex: 1;
+        }
+        
+        .event-item .event-time {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        
+        .chest-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .shop-item:hover .chest-icon {
+            transform: translateY(-5px);
+            animation: float-coin 1.5s infinite;
+        }
+        
+        .chest-opening {
+            animation: chest-open 0.5s ease-out;
+        }
+        
+        .chest-coins {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            color: var(--coin-color);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        
+        .shop-item:hover .chest-coins {
+            opacity: 1;
+        }
+        
+        .chest-coins .coin-float {
+            position: absolute;
+            animation: float-coin 2s infinite;
+        }
+        
+        .chest-coins .coin-float:nth-child(1) { 
+            top: -20px; 
+            left: -10px; 
+            animation-delay: 0s; 
+        }
+        .chest-coins .coin-float:nth-child(2) { 
+            top: -25px; 
+            left: 10px; 
+            animation-delay: 0.2s; 
+        }
+        .chest-coins .coin-float:nth-child(3) { 
+            top: 0px; 
+            left: -15px; 
+            animation-delay: 0.4s; 
+        }
+        .chest-coins .coin-float:nth-child(4) { 
+            top: 5px; 
+            left: 15px; 
+            animation-delay: 0.6s; 
+        }
+        
+        /* ============ АДМИН ПАНЕЛЬ ============ */
+        .admin-toggle {
+            position: fixed;
+            bottom: 70px;
+            right: 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 40px;
+            padding: 10px 18px;
+            color: #ffd700;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+            transition: all 0.3s ease;
+        }
+        
+        .admin-toggle:hover {
+            background: rgba(60, 60, 90, 0.9);
+            transform: scale(1.03);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+        
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 420px;
+            height: 100vh;
+            background: rgba(10, 10, 25, 0.97);
+            backdrop-filter: blur(20px);
+            border-left: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: -10px 0 50px rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            padding: 25px 22px;
+            overflow-y: auto;
+            transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            color: #f0f0f0;
+        }
+        
+        .admin-panel.open {
+            right: 0;
+        }
+        
+        .admin-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+        .admin-panel::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+        }
+        .admin-panel::-webkit-scrollbar-thumb {
+            background: #ffd700;
+            border-radius: 10px;
+        }
+        
+        .admin-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .admin-panel-header h2 {
+            color: #ffd700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .admin-panel-header h2 i {
+            font-size: 1.3rem;
+        }
+        
+        .admin-close {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .admin-close:hover {
+            color: #ffd700;
+            transform: rotate(90deg);
+        }
+        
+        .admin-login {
+            background: rgba(255, 215, 0, 0.08);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            margin-bottom: 20px;
+        }
+        
+        .admin-login label {
+            display: block;
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        
+        .admin-login input {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        
+        .admin-login input:focus {
+            border-color: #ffd700;
+            outline: none;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .admin-login .admin-login-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            background: linear-gradient(135deg, #ffd700, #f0a500);
+            border: none;
+            border-radius: 8px;
+            color: #0a0a0a;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .admin-login .admin-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        .admin-content {
+            display: none;
+        }
+        
+        .admin-content .admin-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        
+        .admin-stats .stat-item {
+            text-align: center;
+        }
+        
+        .admin-stats .stat-item .stat-label {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .admin-stats .stat-item .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffd700;
+        }
+        
+        .admin-section-title {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 18px 0 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 6px;
+        }
+        
+        .admin-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .admin-row input {
+            flex: 1;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        
+        .admin-row input:focus {
+            border-color: #ffd700;
+            outline: none;
+        }
+        
+        .admin-row input::placeholder {
+            color: #555;
+        }
+        
+        .admin-btn {
+            padding: 8px 16px;
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            color: #ffd700;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+        
+        .admin-btn:hover {
+            background: rgba(255, 215, 0, 0.25);
+        }
+        
+        .admin-btn.primary {
+            background: linear-gradient(135deg, #ffd700, #f0a500);
+            color: #0a0a0a;
+            border: none;
+        }
+        
+        .admin-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .admin-btn.danger {
+            background: rgba(255, 50, 50, 0.2);
+            border-color: rgba(255, 50, 50, 0.4);
+            color: #ff4444;
+        }
+        
+        .admin-btn.danger:hover {
+            background: rgba(255, 50, 50, 0.3);
+        }
+        
+        .admin-btn.success {
+            background: rgba(0, 200, 83, 0.2);
+            border-color: rgba(0, 200, 83, 0.3);
+            color: #00c853;
+        }
+        
+        .admin-btn.success:hover {
+            background: rgba(0, 200, 83, 0.3);
+        }
+        
+        .admin-btn.warning {
+            background: rgba(255, 171, 0, 0.2);
+            border-color: rgba(255, 171, 0, 0.3);
+            color: #ffab00;
+        }
+        
+        .admin-btn.warning:hover {
+            background: rgba(255, 171, 0, 0.3);
+        }
+        
+        .admin-btn.full {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .admin-chest-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .admin-chest-btns .admin-btn {
+            text-align: center;
+            font-size: 0.8rem;
+        }
+        
+        .admin-chest-btns .admin-btn.common { border-color: var(--common); color: var(--common); }
+        .admin-chest-btns .admin-btn.rare { border-color: var(--rare); color: var(--rare); }
+        .admin-chest-btns .admin-btn.epic { border-color: var(--epic); color: var(--epic); }
+        .admin-chest-btns .admin-btn.legendary { border-color: var(--legendary); color: var(--legendary); }
+        
+        .admin-chest-btns .admin-btn.common:hover { background: rgba(158,158,158,0.2); }
+        .admin-chest-btns .admin-btn.rare:hover { background: rgba(33,150,243,0.2); }
+        .admin-chest-btns .admin-btn.epic:hover { background: rgba(156,39,176,0.2); }
+        .admin-chest-btns .admin-btn.legendary:hover { background: rgba(255,87,34,0.2); }
+        
+        .admin-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            margin: 15px 0;
+        }
+        
+        .admin-password-protected {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 8px;
+        }
+        
+        .admin-password-protected i {
+            color: #ffd700;
+        }
+        
+        /* Замены квестов */
+        .replace-counter {
+            font-size: 0.8rem;
+            color: #aaa;
+            background: rgba(255,255,255,0.05);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-left: 8px;
+        }
+        
+        .replace-counter span {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        @media (max-width: 500px) {
+            .admin-panel {
+                width: 100%;
+                right: -100%;
+                padding: 20px 16px;
+            }
+            .admin-panel.open {
+                right: 0;
+            }
+            .admin-stats {
+                grid-template-columns: 1fr 1fr 1fr !important;
+            }
+            .admin-chest-btns {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark">Создано <a href="https://www.roblox.com/users/7599921682/profile" target="_blank">Denis</a></div>
+    
+    <!-- Кнопка вызова админ-панели -->
+    <div class="admin-toggle" id="adminToggle">
+        <i class="fas fa-crown"></i> Админ
+    </div>
+
+    <!-- Админ-панель -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-panel-header">
+            <h2><i class="fas fa-shield-alt" style="color: #ffd700;"></i> Админ-панель</h2>
+            <button class="admin-close" id="adminClose"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="admin-login">
+            <label><i class="fas fa-key" style="color: #ffd700;"></i> Пароль</label>
+            <input type="password" id="adminPass" placeholder="Введите пароль">
+            <button class="admin-login-btn" id="adminLoginBtn"><i class="fas fa-sign-in-alt"></i> Войти</button>
+            <div class="admin-password-protected">
+                <i class="fas fa-lock"></i> Защищено паролем
+            </div>
+        </div>
+        
+        <div class="admin-content" id="adminContent">
+            <div class="admin-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Уровень</div>
+                    <div class="stat-value" id="adminLevel">1</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Монеты L</div>
+                    <div class="stat-value" id="adminCoins">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Дисциплина</div>
+                    <div class="stat-value" id="adminDiscipline">0/7</div>
+                </div>
+            </div>
+            
+            <div class="admin-section-title"><i class="fas fa-dumbbell"></i> Характеристики</div>
+            <div class="admin-row">
+                <input type="number" id="adminStr" placeholder="Сила">
+                <input type="number" id="adminAgi" placeholder="Ловкость">
+            </div>
+            <div class="admin-row">
+                <input type="number" id="adminPer" placeholder="Восприятие">
+                <input type="number" id="adminSta" placeholder="Выносливость">
+                <input type="number" id="adminInt" placeholder="Интеллект">
+            </div>
+            <button class="admin-btn primary full" id="adminSetAttrs"><i class="fas fa-sync-alt"></i> Установить характеристики</button>
+            
+            <div class="admin-section-title"><i class="fas fa-coins"></i> Ресурсы</div>
+            <div class="admin-row">
+                <input type="number" id="adminCoinsInput" placeholder="Монеты L">
+                <button class="admin-btn primary" id="adminSetCoins">Установить</button>
+            </div>
+            <div class="admin-row">
+                <input type="number" id="adminLevelInput" placeholder="Уровень">
+                <button class="admin-btn primary" id="adminSetLevel">Установить</button>
+            </div>
+            
+            <div class="admin-section-title"><i class="fas fa-tasks"></i> Квесты</div>
+            <div class="admin-row">
+                <button class="admin-btn warning" id="adminResetQuests"><i class="fas fa-sync"></i> Сбросить квесты</button>
+                <button class="admin-btn success" id="adminCompleteAll"><i class="fas fa-check-double"></i> Завершить все</button>
+            </div>
+            
+            <div class="admin-section-title"><i class="fas fa-box-open"></i> Сундуки</div>
+            <div class="admin-chest-btns">
+                <button class="admin-btn common" id="adminChestCommon"><i class="fas fa-box"></i> Обычный</button>
+                <button class="admin-btn rare" id="adminChestRare"><i class="fas fa-box-open"></i> Редкий</button>
+                <button class="admin-btn epic" id="adminChestEpic"><i class="fas fa-archive"></i> Эпический</button>
+                <button class="admin-btn legendary" id="adminChestLegendary"><i class="fas fa-gem"></i> Легендарный</button>
+            </div>
+            
+            <hr class="admin-divider">
+            
+            <button class="admin-btn danger full" id="adminResetGame"><i class="fas fa-trash-alt"></i> СБРОС ВСЕЙ ИГРЫ</button>
+            <div style="text-align: center; margin-top: 10px; font-size: 0.7rem; color: #555;">
+                Все изменения применяются мгновенно
+            </div>
+        </div>
+    </div>
+    
+    <div id="notifications-container"></div>
+    
+    <div class="wallet" id="wallet">
+        <i class="fas fa-coins" style="color: gold;"></i>
+        <span id="coins">0</span> L
+        <div class="coin-tooltip">Внутриигровая валюта для покупки сундуков</div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Прокачка персонажа в реальной жизни</h1>
+            <p class="subtitle">Стань лучшей версией себя через игровую механику</p>
+            <button id="start-btn" class="btn">Начать прокачку</button>
+        </header>
+        
+        <div id="sunday-notice" class="sunday-notice" style="display: none;">
+            <i class="fas fa-star"></i> Сегодня воскресенье! Все награды и штрафы увеличены вдвое <i class="fas fa-star"></i>
+        </div>
+        
+        <div id="week-report" class="week-report" style="display: none;">
+            <h3>Ваш недельный отчет</h3>
+            <div id="week-report-content"></div>
+        </div>
+        
+        <section id="stats-section" class="section">
+            <h2 class="section-title">Уровень и Характеристики</h2>
+            
+            <div class="level-container" id="level-container">
+                <div id="level" class="level">Уровень 1</div>
+                <div class="level-tooltip">Нажмите, чтобы узнать прогресс</div>
+                <div class="level-progress-container">
+                    <div class="level-progress-bar-container" id="level-progress-container">
+                        <div id="level-progress-bar" class="level-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div id="status-indicator" class="status-indicator" style="display: none;"></div>
+                <div id="profession-indicator" class="profession-indicator" style="display: none;"></div>
+            </div>
+            
+            <div class="attributes-grid">
+                <div id="strength-card" class="attribute-card strength">
+                    <div class="attribute-icon"><i class="fas fa-dumbbell"></i></div>
+                    <div class="attribute-name">Сила</div>
+                    <div class="attribute-value">1 / 500</div>
+                    <div class="progress-container"><div class="progress-bar" style="width: 0.2%;"></div></div>
+                </div>
+                
+                <div id="agility-card" class="attribute-card agility">
+                    <div class="attribute-icon"><i class="fas fa-running"></i></div>
+                    <div class="attribute-name">Ловкость</div>
+                    <div class="attribute-value">1 / 500</div>
+                    <div class="progress-container"><div class="progress-bar" style="width: 0.2%;"></div></div>
+                </div>
+                
+                <div id="perception-card" class="attribute-card perception">
+                    <div class="attribute-icon"><i class="fas fa-eye"></i></div>
+                    <div class="attribute-name">Восприятие</div>
+                    <div class="attribute-value">1 / 500</div>
+                    <div class="progress-container"><div class="progress-bar" style="width: 0.2%;"></div></div>
+                </div>
+                
+                <div id="stamina-card" class="attribute-card stamina">
+                    <div class="attribute-icon"><i class="fas fa-heartbeat"></i></div>
+                    <div class="attribute-name">Выносливость</div>
+                    <div class="attribute-value">1 / 500</div>
+                    <div class="progress-container"><div class="progress-bar" style="width: 0.2%;"></div></div>
+                </div>
+                
+                <div id="intelligence-card" class="attribute-card intelligence">
+                    <div class="attribute-icon"><i class="fas fa-brain"></i></div>
+                    <div class="attribute-name">Интеллект</div>
+                    <div class="attribute-value">1 / 500</div>
+                    <div class="progress-container"><div class="progress-bar" style="width: 0.2%;"></div></div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Достижения</h2>
+            
+            <div class="achievements-container">
+                <div class="achievement-card" id="discipline-achievement">
+                    <div class="achievement-icon"><i class="fas fa-medal"></i></div>
+                    <div class="achievement-title">Дисциплина</div>
+                    <div class="achievement-desc" id="discipline-desc">Выполняйте все ежедневные квесты подряд!</div>
+                    <div class="achievement-progress"><div id="discipline-progress" class="achievement-progress-bar" style="width: 0%;"></div></div>
+                    <div id="discipline-status">Новичок дисциплины: 0/7 дней</div>
+                </div>
+                
+                <div class="achievement-card locked" id="status-achievement">
+                    <div class="achievement-icon"><i class="fas fa-crown"></i></div>
+                    <div class="achievement-title">Статус</div>
+                    <div class="achievement-desc">Доступен на 50 уровне. Выберите свой уникальный статус.</div>
+                    <div class="locked-label">50 УР</div>
+                </div>
+                
+                <div class="achievement-card locked" id="profession-achievement">
+                    <div class="achievement-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="achievement-title">Профессия</div>
+                    <div class="achievement-desc">Доступна на 75 уровне. Определите вашу специализацию.</div>
+                    <div class="locked-label">75 УР</div>
+                </div>
+                
+                <div class="achievement-card locked" id="master-achievement">
+                    <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="achievement-title">Мастер всех стихий</div>
+                    <div class="achievement-desc">Достигните 150 уровня. Максимальное мастерство!</div>
+                    <div class="locked-label">150 УР</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="quests-section" class="section quests-section">
+            <div class="quests-header">
+                <div class="quests-title-container">
+                    <h2 class="section-title">Ежедневные квесты</h2>
+                    <button id="replace-quest-btn" class="replace-quest-btn" title="Заменить квест">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <span class="replace-counter">Осталось замен: <span id="replace-count">3</span></span>
+                </div>
+            </div>
+            
+            <div class="quests-grid" id="quests-container"></div>
+            
+            <div class="timer">
+                Новые квесты через: <span id="timer">23:59:45</span>
+            </div>
+            
+            <div id="completed-all" class="completed-all" style="display: none;">
+                <i class="fas fa-trophy"></i>
+                <h3>Поздравляем с выполнением всех квестов за сегодня!</h3>
+                <p>Вы стали на 1% лучше, чем вчера. Так держать!</p>
+            </div>
+        </section>
+        
+        <section id="weekly-quest-section" class="section weekly-quest-section">
+            <h2 class="section-title">Еженедельный вызов</h2>
+            
+            <div class="weekly-quest-card" id="weekly-quest-card">
+                <div class="weekly-quest-title">
+                    <i class="fas fa-star"></i>
+                    <span id="weekly-quest-title">Загрузка...</span>
+                </div>
+                <div class="weekly-quest-desc" id="weekly-quest-desc"></div>
+                <div class="weekly-quest-reward">
+                    <i class="fas fa-plus-circle"></i> Награда: +2 ко всем характеристикам
+                    <span class="coin-icon">+3 L</span>
+                </div>
+                <button class="weekly-quest-btn" id="weekly-quest-btn">Выполнить</button>
+            </div>
+            
+            <div class="weekly-timer">
+                Новый вызов через: <span id="weekly-timer">6д 23:59:45</span>
+            </div>
+        </section>
+        
+        <section id="shop-section" class="section shop-section">
+            <h2 class="section-title">Магазин</h2>
+            <p class="text-center" style="margin-bottom: 20px;">Используй накопленные монеты для покупки сундуков</p>
+            
+            <div class="shop-grid" id="shop-grid">
+                <div class="shop-item common" data-type="common">
+                    <div class="chest-icon"><i class="fas fa-box"></i>
+                        <div class="chest-coins">
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                        </div>
+                    </div>
+                    <div class="shop-title">Обычный сундук</div>
+                    <div class="shop-price"><span>10</span><div class="coin"></div></div>
+                    <button class="shop-btn" data-price="10">Купить</button>
+                </div>
+                
+                <div class="shop-item rare" data-type="rare">
+                    <div class="chest-icon"><i class="fas fa-box-open"></i>
+                        <div class="chest-coins">
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                        </div>
+                    </div>
+                    <div class="shop-title">Редкий сундук</div>
+                    <div class="shop-price"><span>25</span><div class="coin"></div></div>
+                    <button class="shop-btn" data-price="25">Купить</button>
+                </div>
+                
+                <div class="shop-item epic" data-type="epic">
+                    <div class="chest-icon"><i class="fas fa-archive"></i>
+                        <div class="chest-coins">
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                        </div>
+                    </div>
+                    <div class="shop-title">Эпический сундук</div>
+                    <div class="shop-price"><span>50</span><div class="coin"></div></div>
+                    <button class="shop-btn" data-price="50">Купить</button>
+                </div>
+                
+                <div class="shop-item legendary" data-type="legendary">
+                    <div class="chest-icon"><i class="fas fa-gem"></i>
+                        <div class="chest-coins">
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                            <span class="coin-float">🪙</span>
+                        </div>
+                    </div>
+                    <div class="shop-title">Легендарный сундук</div>
+                    <div class="shop-price"><span>100</span><div class="coin"></div></div>
+                    <button class="shop-btn" data-price="100">Купить</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="events-section" class="section">
+            <h2 class="section-title">Лента событий</h2>
+            <div id="events-list" class="events-list"></div>
+        </section>
+        
+        <footer class="footer">
+            <p>Прокачка персонажа в реальной жизни - система личностного роста</p>
+            <div class="copyright">Разработано <a href="https://www.roblox.com/users/7599921682/profile" target="_blank">Denis</a> © 2025</div>
+        </footer>
+    </div>
+    
+    <!-- Modals -->
+    <div class="modal" id="replace-confirm-modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3 class="modal-title">Подтверждение замены</h3>
+            <p class="modal-text" id="replace-modal-text">Вы уверены, что хотите заменить этот квест?</p>
+            <div class="modal-options">
+                <button class="btn" id="confirm-replace-btn">Да, заменить</button>
+                <button class="btn" id="cancel-replace-btn">Отмена</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="status-modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3 class="modal-title">Выберите ваш статус</h3>
+            <p class="modal-text">Поздравляем! Вы достигли 50 уровня и можете выбрать свой статус.</p>
+            <div class="modal-options">
+                <button class="modal-option" data-status="prime">В прайме</button>
+                <button class="modal-option" data-status="relaxed">На расслабоне</button>
+                <button class="modal-option" data-status="in-the-zone">Вошел во вкус</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="profession-modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3 class="modal-title">Поздравляем с профессией!</h3>
+            <p id="profession-message" class="modal-text"></p>
+            <button class="btn" id="close-profession-modal">Понятно</button>
+        </div>
+    </div>
+    
+    <div class="modal" id="punishment-modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3 class="modal-title">Наказание за невыполнение</h3>
+            <p id="punishment-message" class="modal-text"></p>
+            <button class="btn" id="close-punishment-modal">Понятно</button>
+        </div>
+    </div>
+    
+    <div class="modal" id="confirm-quest-modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3 class="modal-title">Подтверждение выполнения</h3>
+            <p id="confirm-quest-message" class="modal-text">Вы подтверждаете, что завершили этот квест?</p>
+            <div class="modal-options">
+                <button class="btn" id="confirm-quest-btn">Да, подтверждаю</button>
+                <button class="btn" id="cancel-quest-btn">Отмена</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="attribute-modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3 class="modal-title" id="attribute-modal-title">Описание характеристики</h3>
+            <p id="attribute-modal-desc" class="modal-text"></p>
+            <button class="btn" id="close-attribute-modal">Понятно</button>
+        </div>
+    </div>
+    
+    <div class="modal" id="achievement-info-modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3 class="modal-title" id="achievement-modal-title">Информация о достижении</h3>
+            <p id="achievement-modal-desc" class="modal-text"></p>
+            <button class="btn" id="close-achievement-modal">Понятно</button>
+        </div>
+    </div>
+
+    <div class="modal" id="shop-item-modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3 class="modal-title" id="shop-item-title"></h3>
+            <p class="modal-text" id="shop-item-content"></p>
+            <div class="modal-text">Цена: <span id="shop-item-price" class="coin-icon"></span></div>
+            <div class="modal-options">
+                <button class="btn" id="confirm-buy-btn">Купить</button>
+                <button class="btn" id="cancel-buy-btn">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="level-info-modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h3 class="modal-title">Прогресс уровня</h3>
+            <p id="level-info-content" class="modal-text"></p>
+            <button class="btn" id="close-level-modal">Понятно</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== ВСЯ ЛОГИКА ИГРЫ =====
+        const gameState = {
+            level: 1,
+            attributes: {
+                strength: 1,
+                agility: 1,
+                perception: 1,
+                stamina: 1,
+                intelligence: 1
+            },
+            totalPoints: 5,
+            pointsToNextLevel: 10,
+            currentPoints: 0,
+            dailyQuests: [],
+            weeklyQuest: null,
+            questResetTime: null,
+            weeklyResetTime: null,
+            status: null,
+            profession: null,
+            replaceCount: 3,
+            maxAttributeValue: 500,
+            mandatoryQuestIndex: -1,
+            consecutiveDays: 0,
+            disciplineLevel: 0,
+            weeklyStats: {
+                strength: { points: 0, actions: [] },
+                agility: { points: 0, actions: [] },
+                perception: { points: 0, actions: [] },
+                stamina: { points: 0, actions: [] },
+                intelligence: { points: 0, actions: [] }
+            },
+            currentQuestIndex: -1,
+            level150Achieved: false,
+            coins: 0,
+            chestsBought: [],
+            maxReplaceCount: 3,
+            maxDailyQuests: 6,
+            noMandatoryPenalty: false,
+            expMultiplier: 1,
+            tempBonuses: [],
+            events: []
+        };
+        
+        const weeklyQuests = [
+            { title: "Проведи целый день без телефона и интернета", desc: "Отключи все цифровые устройства на 24 часа" },
+            { title: "Откажись от сахара на 3 дня", desc: "Не употребляй сахар в любом виде в течение 3 дней" },
+            { title: "Прочитай книгу", desc: "Прочитай книгу объемом не менее 200 страниц" },
+            { title: "Принимай холодный душ каждое утро 5 дней подряд", desc: "Начинай каждое утро с холодного душа" },
+            { title: "5 дней подряд просыпайся в 6 утра", desc: "Вставай в 6 утра независимо от дня недели" },
+            { title: "Выполни утреннюю пробежку на 7 км", desc: "Пробеги 7 км за одну тренировку" },
+            { title: "Выучи новый навык за 7 дней", desc: "Освой базовый уровень нового навыка за неделю" }
+        ];
+        
+        const questsDatabase = {
+            strength: [
+                { title: "100 отжиманий", desc: "Выполните {count} отжиманий за один подход", points: 3, base: 100 },
+                { title: "50 приседаний", desc: "Выполните {count} приседаний без перерыва", points: 2, base: 50 },
+                { title: "20 подтягиваний", desc: "Выполните {count} подтягиваний (можно с перерывами)", points: 3, base: 20 },
+                { title: "3 минуты планки", desc: "Удерживайте положение планки {count} минут", points: 2, base: 3 },
+                { title: "50 выпадов", desc: "Выполните {count} выпадов (по {half} на каждую ногу)", points: 2, base: 50 },
+                { title: "30 отжиманий на стуле", desc: "Выполните {count} отжиманий с использованием стула", points: 2, base: 30 },
+                { title: "100 скручиваний", desc: "Выполните {count} скручиваний на пресс", points: 3, base: 100 },
+                { title: "40 приседаний с прыжком", desc: "Выполните {count} приседаний с выпрыгиванием", points: 3, base: 40 },
+                { title: "5 минут упражнений с эспандером", desc: "Тренируйте руки с эспандером {count} минут", points: 2, base: 5 },
+                { title: "30 подъемов ног", desc: "Выполните {count} подъемов ног лежа на спине", points: 2, base: 30 },
+                { title: "20 отжиманий с хлопком", desc: "Выполните {count} взрывных отжиманий с хлопком", points: 3, base: 20 },
+                { title: "40 подъемов на носки", desc: "Выполните {count} подъемов на носки для икр", points: 1, base: 40 },
+                { title: "25 бёрпи", desc: "Выполните {count} бёрпи (можно с перерывами)", points: 3, base: 25 },
+                { title: "15 подтягиваний широким хватом", desc: "Выполните {count} подтягиваний широким хватом", points: 3, base: 15 },
+                { title: "60 секунд стульчик у стены", desc: "Удерживайте позицию 'стульчик' у стены {count} секунд", points: 2, base: 60 },
+                { title: "40 скручиваний с поворотом", desc: "Выполните {count} скручиваний с поворотом корпуса", points: 2, base: 40 },
+                { title: "30 отжиманий узким хватом", desc: "Выполните {count} отжиманий с узкой постановкой рук", points: 2, base: 30 },
+                { title: "50 подъемов корпуса", desc: "Выполните {count} подъемов корпуса для пресса", points: 2, base: 50 },
+                { title: "20 отжиманий с ногами на возвышении", desc: "Выполните {count} отжиманий с ногами на стуле", points: 3, base: 20 },
+                { title: "100 подъемов гантелей", desc: "Выполните {count} подъемов гантелей (любое упражнение)", points: 3, base: 100 }
+            ],
+            agility: [
+                { title: "1000 прыжков на скакалке", desc: "Выполните {count} прыжков на скакалке", points: 3, base: 1000 },
+                { title: "15 минут танцев", desc: "Танцуйте под любимую музыку {count} минут", points: 2, base: 15 },
+                { title: "20 минут йоги", desc: "Практикуйте йогу {count} минут", points: 2, base: 20 },
+                { title: "30 боксерских ударов", desc: "Выполните {count} боксерских комбинаций в воздухе", points: 2, base: 30 },
+                { title: "10 минут прыжков джек", desc: "Выполняйте прыжки джек {count} минут", points: 3, base: 10 },
+                { title: "5 минут прыжков на одной ноге", desc: "Прыгайте на одной ноге {count} минут (по {half} на каждую)", points: 2, base: 5 },
+                { title: "15 минут зумбы", desc: "Занимайтесь зумбой или активными танцами {count} минут", points: 2, base: 15 },
+                { title: "30 выпадов с прыжком", desc: "Выполните {count} выпадов с прыжком и сменой ног", points: 3, base: 30 },
+                { title: "40 боковых прыжков", desc: "Выполните {count} прыжков в стороны через линию", points: 2, base: 40 },
+                { title: "20 минут упражнений на растяжку", desc: "Выполняйте упражнения на растяжку {count} минут", points: 2, base: 20 },
+                { title: "50 прыжков через скамью", desc: "Прыгайте через небольшую преграду {count} раз", points: 3, base: 50 },
+                { title: "10 минут бега на месте", desc: "Бегайте на месте в высоком темпе {count} минут", points: 2, base: 10 },
+                { title: "30 скручиваний корпуса", desc: "Выполните {count} быстрых скручиваний корпуса стоя", points: 2, base: 30 },
+                { title: "15 минут упражнений с резиновой лентой", desc: "Тренируйтесь с резиновой лентой {count} минут", points: 2, base: 15 },
+                { title: "40 приставных шагов", desc: "Выполните {count} приставных шагов в каждую сторону", points: 2, base: 40 },
+                { title: "20 прыжков в длину", desc: "Выполните {count} прыжков в длину с места", points: 2, base: 20 },
+                { title: "10 минут упражнений на координацию", desc: "Выполняйте упражнения на координацию {count} минут", points: 2, base: 10 },
+                { title: "30 махов ногами", desc: "Выполните {count} махов ногами вперед-назад и в стороны", points: 2, base: 30 },
+                { title: "15 минут тенниса с стеной", desc: "Играйте в теннис со стеной {count} минут", points: 3, base: 15 },
+                { title: "50 прыжков с поворотом", desc: "Выполните {count} прыжков с поворотом на 180 градусов", points: 3, base: 50 }
+            ],
+            perception: [
+                { title: "15 минут медитации", desc: "Медитируйте {count} минут, концентрируясь на дыхании", points: 2, base: 15 },
+                { title: "10 минут осознанного наблюдения", desc: "Наблюдайте за природой или окружением {count} минут", points: 2, base: 10 },
+                { title: "20 минут без гаджетов", desc: "Проведите {count} минут без телефона и компьютера", points: 2, base: 20 },
+                { title: "30 минут прослушивания классики", desc: "Внимательно слушайте классическую музыку {count} минут", points: 3, base: 30 },
+                { title: "Описать 10 предметов", desc: "Выберите {count} предметов и подробно опишите каждый", points: 3, base: 10 },
+                { title: "10 минут слепой ходьбы", desc: "Пройдитесь по дому с закрытыми глазами {count} минут", points: 3, base: 10 },
+                { title: "20 минут рисования", desc: "Рисуйте что-либо, обращая внимание на детали, {count} минут", points: 2, base: 20 },
+                { title: "15 минут ароматерапии", desc: "Исследуйте разные ароматы с закрытыми глазами {count} минут", points: 2, base: 15 },
+                { title: "30 минут чтения вслух", desc: "Читайте книку вслух, обращая внимание на интонацию, {count} минут", points: 2, base: 30 },
+                { title: "Просмотр фильма без звука", desc: "Посмотрите {count} минут фильма без звука, следите за визуалом", points: 2, base: 20 },
+                { title: "10 минут дыхательных упражнений", desc: "Практикуйте глубокое дыхание {count} минут", points: 2, base: 10 },
+                { title: "20 минут пазлов", desc: "Соберите пазл или решите головоломку {count} минут", points: 2, base: 20 },
+                { title: "15 минут наблюдения за животными", desc: "Наблюдайте за домашними животными или птицами {count} минут", points: 2, base: 15 },
+                { title: "30 минут без фонового шума", desc: "Проведите {count} минут в полной тишине", points: 3, base: 30 },
+                { title: "10 минут тактильных ощущений", desc: "Исследуйте разные текстуры с закрытыми глазами {count} минут", points: 2, base: 10 },
+                { title: "20 минут созерцания искусства", desc: "Рассматривайте произведения искусства онлайн {count} минут", points: 2, base: 20 },
+                { title: "15 минут ведения дневника", desc: "Опишите свои ощущения и мысли за день {count} минут", points: 2, base: 15 },
+                { title: "10 минут концентрации на пламени", desc: "Смотрите на пламя свечи {count} минут", points: 2, base: 10 },
+                { title: "20 минут без многозадачности", desc: "Выполняйте только одно дело {count} минут", points: 2, base: 20 },
+                { title: "30 минут на природе", desc: "Проведите {count} минут на природе, обращая внимание на детали", points: 3, base: 30 }
+            ],
+            stamina: [
+                { title: "20-минутная пробежка", desc: "Пробегите в легком темпе {count} минут без остановки", points: 3, base: 20 },
+                { title: "30 минут велосипеда", desc: "Прокатитесь на велосипеде {count} минут", points: 3, base: 30 },
+                { title: "40 минут быстрой ходьбы", desc: "Идите быстрым шагом {count} минут", points: 3, base: 40 },
+                { title: "15 минут плавания", desc: "Плавайте в бассейне или открытой воде {count} минут", points: 3, base: 15 },
+                { title: "60 минут работы в саду", desc: "Поработайте в саду или на даче {count} минут", points: 3, base: 60 },
+                { title: "30 минут активной уборки", desc: "Выполняйте активную уборку дома {count} минут", points: 2, base: 30 },
+                { title: "20 минут степ-аэробики", desc: "Занимайтесь степ-аэробикой {count} минут", points: 3, base: 20 },
+                { title: "45 минут пешей прогулки", desc: "Гуляйте в среднем темпе {count} минут", points: 2, base: 45 },
+                { title: "30 минут игры с детьми", desc: "Активно играйте с детьми {count} минут", points: 2, base: 30 },
+                { title: "20 минут ходьбы по лестнице", desc: "Ходите вверх-вниз по лестнице {count} минут", points: 3, base: 20 },
+                { title: "60 минут генеральной уборки", desc: "Проведите генеральную уборку {count} минут", points: 3, base: 60 },
+                { title: "30 минут танцевального фитнеса", desc: "Занимайтесь танцевальным фитнесом {count} минут", points: 3, base: 30 },
+                { title: "45 минут работы стоя", desc: "Работайте стоя {count} минут (за столом, кухней и т.д.)", points: 2, base: 45 },
+                { title: "20 минут круговой тренировки", desc: "Выполните круговую тренировку {count} минут", points: 3, base: 20 },
+                { title: "30 минут катания на роликах", desc: "Катайтесь на роликах или коньках {count} минут", points: 3, base: 30 },
+                { title: "60 минут работы на даче", desc: "Поработайте на дачном участке {count} минут", points: 3, base: 60 },
+                { title: "40 минут прогулки с собакой", desc: "Гуляйте с собакой в активном темпе {count} минут", points: 2, base: 40 },
+                { title: "25 минут аквааэробики", desc: "Занимайтесь аквааэробикой в бассейне или ванне {count} минут", points: 3, base: 25 },
+                { title: "35 минут скандинавской ходьбы", desc: "Практикуйте скандинавскую ходьбу {count} минут", points: 3, base: 35 },
+                { title: "50 минут работы по дому", desc: "Выполняйте различные работы по дому {count} минут", points: 3, base: 50 }
+            ],
+            intelligence: [
+                { title: "30 минут чтения", desc: "Читайте книгу или научную статью {count} минут", points: 3, base: 30 },
+                { title: "20 минут изучения языка", desc: "Занимайтесь изучением нового языка {count} минут", points: 2, base: 20 },
+                { title: "15 решения головоломок", desc: "Решите несколько сложных головоломок за {count} минут", points: 2, base: 15 },
+                { title: "30 минут документального фильма", desc: "Посмотрите научно-популярный фильм {count} минут", points: 2, base: 30 },
+                { title: "20 минут обучения новому навыку", desc: "Потратьте {count} минут на изучение нового навыка", points: 2, base: 20 },
+                { title: "40 минут написания текста", desc: "Напишите статью, эссе или рассказ за {count} минут", points: 3, base: 40 },
+                { title: "30 минут шахмат", desc: "Сыграйте в шахматы (можно онлайн) {count} минут", points: 3, base: 30 },
+                { title: "20 минут изучения истории", desc: "Изучите исторический период или событие {count} минут", points: 2, base: 20 },
+                { title: "25 минут программирования", desc: "Поработайте над программистским проектом {count} минут", points: 3, base: 25 },
+                { title: "30 минут анализа проблемы", desc: "Проанализируйте сложную проблему и предложите решения за {count} минут", points: 3, base: 30 },
+                { title: "20 минут ментальной арифметики", desc: "Практикуйте устный счет и вычисления {count} минут", points: 2, base: 20 },
+                { title: "40 минут онлайн-курса", desc: "Пройдите часть онлайн-курса по новой теме за {count} минут", points: 3, base: 40 },
+                { title: "30 минут стратегической игры", desc: "Сыграйте в стратегическую игру (шахматы, го и т.д.) {count} минут", points: 2, base: 30 },
+                { title: "20 минут запоминания", desc: "Попрактикуйте техники запоминания {count} минут", points: 2, base: 20 },
+                { title: "30 минут изучения карты", desc: "Изучите географическую карту нового региона {count} минут", points: 2, base: 30 },
+                { title: "25 минут научного подкаста", desc: "Прослушайте научно-популярный подкаст {count} минут", points: 2, base: 25 },
+                { title: "20 минут кроссвордов", desc: "Решите кроссворд или сканворд за {count} минут", points: 2, base: 20 },
+                { title: "40 минут изучения искусства", desc: "Изучите творчество какого-либо художника {count} минут", points: 2, base: 40 },
+                { title: "30 минут финансового планирования", desc: "Займитесь финансовым планированием и анализом {count} минут", points: 3, base: 30 },
+                { title: "25 минут философских размышлений", desc: "Размышляйте на философскую тему {count} минут", points: 2, base: 25 }
+            ]
+        };
+        
+        const mandatoryQuests = [
+            { title: "Проведи 30 минут на свежем воздухе", desc: "Выйди на улицу и проведи время на природе", points: 0 },
+            { title: "Выпей 2 литра воды", desc: "Соблюди водный баланс в течение дня", points: 0 },
+            { title: "Сделай 5 добрых дел", desc: "Помоги другим людям или животным", points: 0 },
+            { title: "Спи не менее 7 часов", desc: "Обеспечь себе полноценный ночной сон", points: 0 },
+            { title: "Запиши 3 благодарности", desc: "Запиши три вещи, за которые ты благодарен сегодня", points: 0 }
+        ];
+        
+        const disciplineLevels = [
+            { name: "Новичок", days: 7, title: "Знаток дисциплины" },
+            { name: "Знаток", days: 14, title: "Эксперт дисциплины" },
+            { name: "Эксперт", days: 21, title: "Мастер дисциплины" },
+            { name: "Мастер", days: 28, title: "Бог дисциплины", max: true }
+        ];
+        
+        const attributeDescriptions = {
+            strength: "Физическая мощь и мышечная развитость. Влияет на выполнение силовых упражнений и физической работы.",
+            agility: "Координация, скорость реакции и гибкость. Важна для спортивных и подвижных задач, требующих ловкости.",
+            perception: "Осознанность, внимание к деталям и способность замечать изменения. Развивает наблюдательность и чувствительность к окружению.",
+            stamina: "Способность выдерживать длительные нагрузки без усталости. Увеличивает работоспособность и выносливость в повседневных задачах.",
+            intelligence: "Умственные способности, логика и обучаемость. Помогает в решении сложных задач, обучении новым навыкам и анализе информации."
+        };
+        
+        const chestDescriptions = {
+            common: "Сюрприз от системы",
+            rare: "Подарок от системы",
+            epic: "Благославение системы",
+            legendary: "Любимчик системы"
+        };
+        
+        // DOM элементы
+        const levelElement = document.getElementById('level');
+        const levelProgressBar = document.getElementById('level-progress-bar');
+        const levelProgressContainer = document.getElementById('level-progress-container');
+        const attributeCards = {
+            strength: document.getElementById('strength-card'),
+            agility: document.getElementById('agility-card'),
+            perception: document.getElementById('perception-card'),
+            stamina: document.getElementById('stamina-card'),
+            intelligence: document.getElementById('intelligence-card')
+        };
+        const attributeValues = document.querySelectorAll('.attribute-value');
+        const progressBars = document.querySelectorAll('.progress-bar');
+        const questsContainer = document.getElementById('quests-container');
+        const achievementCards = {
+            status: document.getElementById('status-achievement'),
+            profession: document.getElementById('profession-achievement'),
+            discipline: document.getElementById('discipline-achievement'),
+            master: document.getElementById('master-achievement')
+        };
+        const startButton = document.getElementById('start-btn');
+        const questsSection = document.getElementById('quests-section');
+        const timerElement = document.getElementById('timer');
+        const statusIndicator = document.getElementById('status-indicator');
+        const professionIndicator = document.getElementById('profession-indicator');
+        const replaceQuestBtn = document.getElementById('replace-quest-btn');
+        const replaceConfirmModal = document.getElementById('replace-confirm-modal');
+        const replaceModalText = document.getElementById('replace-modal-text');
+        const confirmReplaceBtn = document.getElementById('confirm-replace-btn');
+        const cancelReplaceBtn = document.getElementById('cancel-replace-btn');
+        const statusModal = document.getElementById('status-modal');
+        const professionModal = document.getElementById('profession-modal');
+        const professionMessage = document.getElementById('profession-message');
+        const punishmentModal = document.getElementById('punishment-modal');
+        const punishmentMessage = document.getElementById('punishment-message');
+        const weeklyQuestTitle = document.getElementById('weekly-quest-title');
+        const weeklyQuestDesc = document.getElementById('weekly-quest-desc');
+        const weeklyQuestBtn = document.getElementById('weekly-quest-btn');
+        const weeklyTimerElement = document.getElementById('weekly-timer');
+        const weeklyQuestCard = document.getElementById('weekly-quest-card');
+        const sundayNotice = document.getElementById('sunday-notice');
+        const weekReport = document.getElementById('week-report');
+        const weekReportContent = document.getElementById('week-report-content');
+        const completedAll = document.getElementById('completed-all');
+        const disciplineProgress = document.getElementById('discipline-progress');
+        const disciplineStatus = document.getElementById('discipline-status');
+        const disciplineDesc = document.getElementById('discipline-desc');
+        const confirmQuestModal = document.getElementById('confirm-quest-modal');
+        const confirmQuestMessage = document.getElementById('confirm-quest-message');
+        const confirmQuestBtn = document.getElementById('confirm-quest-btn');
+        const cancelQuestBtn = document.getElementById('cancel-quest-btn');
+        const attributeModal = document.getElementById('attribute-modal');
+        const attributeModalTitle = document.getElementById('attribute-modal-title');
+        const attributeModalDesc = document.getElementById('attribute-modal-desc');
+        const achievementModal = document.getElementById('achievement-info-modal');
+        const achievementModalTitle = document.getElementById('achievement-modal-title');
+        const achievementModalDesc = document.getElementById('achievement-modal-desc');
+        const coinsElement = document.getElementById('coins');
+        const walletElement = document.getElementById('wallet');
+        const levelContainer = document.getElementById('level-container');
+        const shopItemModal = document.getElementById('shop-item-modal');
+        const shopItemTitle = document.getElementById('shop-item-title');
+        const shopItemContent = document.getElementById('shop-item-content');
+        const shopItemPrice = document.getElementById('shop-item-price');
+        const confirmBuyBtn = document.getElementById('confirm-buy-btn');
+        const cancelBuyBtn = document.getElementById('cancel-buy-btn');
+        const levelInfoModal = document.getElementById('level-info-modal');
+        const levelInfoContent = document.getElementById('level-info-content');
+        const shopGrid = document.getElementById('shop-grid');
+        const eventsList = document.getElementById('events-list');
+        const notificationsContainer = document.getElementById('notifications-container');
+        const replaceCountElement = document.getElementById('replace-count');
+        
+        // ===== ФУНКЦИИ ИГРЫ =====
+        function saveGame() {
+            localStorage.setItem('gameState', JSON.stringify(gameState));
+        }
+        
+        function loadGame() {
+            const savedGame = localStorage.getItem('gameState');
+            if (savedGame) {
+                const parsed = JSON.parse(savedGame);
+                Object.assign(gameState, parsed);
+                if (!gameState.maxAttributeValue) gameState.maxAttributeValue = 500;
+                const now = Date.now();
+                if (gameState.questResetTime && now > gameState.questResetTime) {
+                    resetQuests();
+                } else if (!gameState.questResetTime) {
+                    setQuestResetTime();
+                }
+                if (gameState.weeklyResetTime && now > gameState.weeklyResetTime) {
+                    showWeeklyReport();
+                    resetWeeklyQuest();
+                } else if (!gameState.weeklyResetTime) {
+                    setWeeklyResetTime();
+                }
+            } else {
+                setQuestResetTime();
+                setWeeklyResetTime();
+            }
+        }
+        
+        function checkSundayBonus() {
+            const today = new Date();
+            if (today.getDay() === 0) {
+                sundayNotice.style.display = 'block';
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.add('sunday');
+                });
+            }
+        }
+        
+        function setQuestResetTime() {
+            gameState.questResetTime = Date.now() + 24 * 60 * 60 * 1000;
+            saveGame();
+        }
+        
+        function setWeeklyResetTime() {
+            gameState.weeklyResetTime = Date.now() + 7 * 24 * 60 * 60 * 1000;
+            saveGame();
+        }
+        
+        function updateReplaceCounter() {
+            replaceQuestBtn.disabled = gameState.replaceCount <= 0;
+            replaceCountElement.textContent = gameState.replaceCount;
+        }
+        
+        function updateCoinsDisplay() {
+            coinsElement.textContent = gameState.coins;
+        }
+        
+        function getAttributeName(attr) {
+            const names = {
+                strength: "Силе",
+                agility: "Ловкости",
+                perception: "Восприятию",
+                stamina: "Выносливости",
+                intelligence: "Интеллекту",
+                all: "всем характеристикам"
+            };
+            return names[attr] || attr;
+        }
+        
+        function calculatePointsToNextLevel() {
+            const levelGroup = Math.floor((gameState.level - 1) / 10);
+            let requiredPoints = 10 + levelGroup;
+            if (requiredPoints > 20) requiredPoints = 20;
+            return requiredPoints;
+        }
+        
+        function updateStats() {
+            levelElement.textContent = `Уровень ${gameState.level}`;
+            gameState.pointsToNextLevel = calculatePointsToNextLevel();
+            const levelProgressPercentage = (gameState.currentPoints / gameState.pointsToNextLevel) * 100;
+            levelProgressBar.style.width = `${levelProgressPercentage}%`;
+            
+            Object.keys(gameState.attributes).forEach((attr, index) => {
+                const value = gameState.attributes[attr];
+                attributeValues[index].textContent = `${value} / ${gameState.maxAttributeValue}`;
+                progressBars[index].style.width = `${(value / gameState.maxAttributeValue) * 100}%`;
+            });
+            
+            if (gameState.level >= 50) {
+                achievementCards.status.classList.remove('locked');
+                if (!gameState.status) {
+                    setTimeout(() => showStatusModal(), 500);
+                }
+            }
+            
+            if (gameState.level >= 75) {
+                achievementCards.profession.classList.remove('locked');
+                if (!gameState.profession) {
+                    setTimeout(() => assignProfession(), 500);
+                }
+            }
+            
+            if (gameState.level >= 150) {
+                achievementCards.master.classList.remove('locked');
+                if (!gameState.level150Achieved) {
+                    gameState.level150Achieved = true;
+                    saveGame();
+                }
+            }
+            
+            if (gameState.status) {
+                statusIndicator.textContent = gameState.status;
+                statusIndicator.style.display = 'inline-block';
+            }
+            
+            if (gameState.profession) {
+                professionIndicator.textContent = gameState.profession;
+                professionIndicator.style.display = 'inline-block';
+            }
+            
+            updateDisciplineAchievement();
+            updateAdminDisplay();
+            updateReplaceCounter();
+        }
+        
+        function updateDisciplineAchievement() {
+            const currentLevel = disciplineLevels[gameState.disciplineLevel];
+            const nextLevel = gameState.disciplineLevel < disciplineLevels.length - 1 ? 
+                disciplineLevels[gameState.disciplineLevel + 1] : currentLevel;
+            
+            let progressPercentage = 0;
+            
+            if (currentLevel.max) {
+                progressPercentage = 100;
+                disciplineStatus.textContent = "Вы - бог дисциплины!";
+                disciplineDesc.textContent = "Вы достигли максимального уровня дисциплины!";
+                achievementCards.discipline.classList.add('god-discipline');
+            } else {
+                const daysToNextLevel = nextLevel.days - (gameState.disciplineLevel === 0 ? 0 : disciplineLevels[gameState.disciplineLevel - 1].days);
+                progressPercentage = Math.min(100, ((gameState.consecutiveDays - (gameState.disciplineLevel === 0 ? 0 : disciplineLevels[gameState.disciplineLevel - 1].days)) / daysToNextLevel) * 100);
+                disciplineStatus.textContent = `${currentLevel.name} дисциплины: ${gameState.consecutiveDays}/${nextLevel.days} дней`;
+                disciplineDesc.textContent = `Выполняйте все ежедневные квесты ${daysToNextLevel} дней подряд, чтобы стать ${nextLevel.title}`;
+            }
+            
+            disciplineProgress.style.width = `${progressPercentage}%`;
+        }
+        
+        function checkAllQuestsCompleted() {
+            const allCompleted = gameState.dailyQuests.every(quest => quest.completed);
+            
+            if (allCompleted) {
+                gameState.consecutiveDays++;
+                const currentLevel = disciplineLevels[gameState.disciplineLevel];
+                if (!currentLevel.max && gameState.consecutiveDays >= currentLevel.days) {
+                    if (gameState.disciplineLevel < disciplineLevels.length - 1) {
+                        gameState.disciplineLevel++;
+                        addEvent(`🏆 Новый уровень дисциплины: ${disciplineLevels[gameState.disciplineLevel].name}`, 'success');
+                        showNotification('🏆 Улучшение дисциплины!', `Вы достигли уровня: ${disciplineLevels[gameState.disciplineLevel].name}`, 'success');
+                    }
+                }
+                completedAll.style.display = 'block';
+                saveGame();
+                updateDisciplineAchievement();
+                addEvent('🎯 Все квесты выполнены!', 'success');
+                showNotification('🎯 Успех!', 'Все квесты за сегодня выполнены!', 'success');
+            } else {
+                if (gameState.consecutiveDays > 0) {
+                    gameState.consecutiveDays = 0;
+                    saveGame();
+                    updateDisciplineAchievement();
+                    addEvent('⚠️ Серия дисциплины прервана', 'warning');
+                    showNotification('⚠️ Внимание!', 'Серия дисциплины прервана', 'warning');
+                }
+            }
+        }
+        
+        function generateDailyQuests() {
+            questsContainer.innerHTML = '';
+            
+            if (gameState.dailyQuests && gameState.dailyQuests.length > 0) {
+                gameState.dailyQuests.forEach((quest, index) => {
+                    const questCard = createQuestCard(quest, index);
+                    questsContainer.appendChild(questCard);
+                });
+                return;
+            }
+            
+            gameState.dailyQuests = [];
+            const regularQuestCount = gameState.maxDailyQuests - 1;
+            const attributes = Object.keys(questsDatabase);
+            
+            for (let i = 0; i < regularQuestCount; i++) {
+                const attribute = attributes[i % attributes.length];
+                const quests = questsDatabase[attribute];
+                const randomIndex = Math.floor(Math.random() * quests.length);
+                const baseQuest = quests[randomIndex];
+                
+                const difficultyMultiplier = 1 + (Math.floor(gameState.level / 10) * 0.1);
+                const adjustedCount = Math.round(baseQuest.base * difficultyMultiplier);
+                
+                let desc = baseQuest.desc.replace('{count}', adjustedCount);
+                desc = desc.replace('{half}', Math.round(adjustedCount / 2));
+                const coinReward = Math.random() < 0.2;
+                
+                const quest = {
+                    title: baseQuest.title,
+                    desc: desc,
+                    points: baseQuest.points,
+                    attribute: attribute,
+                    completed: false,
+                    mandatory: false,
+                    base: baseQuest.base,
+                    adjustedCount: adjustedCount,
+                    coinReward: coinReward
+                };
+                
+                gameState.dailyQuests.push(quest);
+            }
+            
+            const mandatoryIndex = Math.floor(Math.random() * mandatoryQuests.length);
+            const mandatoryQuest = mandatoryQuests[mandatoryIndex];
+            gameState.dailyQuests.push({
+                title: mandatoryQuest.title,
+                desc: mandatoryQuest.desc,
+                points: mandatoryQuest.points,
+                attribute: 'all',
+                completed: false,
+                mandatory: true,
+                coinReward: false
+            });
+            
+            gameState.mandatoryQuestIndex = gameState.maxDailyQuests - 1;
+            
+            gameState.dailyQuests.forEach((quest, index) => {
+                const questCard = createQuestCard(quest, index);
+                questsContainer.appendChild(questCard);
+            });
+            
+            saveGame();
+            updateReplaceCounter();
+        }
+        
+        function createQuestCard(quest, index) {
+            const questCard = document.createElement('div');
+            questCard.className = 'quest-card';
+            questCard.dataset.index = index;
+            
+            if (quest.mandatory) {
+                questCard.classList.add('mandatory-quest');
+            }
+            
+            let rewardText = quest.mandatory ? 
+                'Избежит наказания' : 
+                `+${quest.points} к ${getAttributeName(quest.attribute)}`;
+            
+            if (quest.coinReward) {
+                rewardText += ` <span class="coin-icon">+1 L</span>`;
+            }
+            
+            questCard.innerHTML = `
+                ${quest.mandatory ? '<div class="mandatory-label">⚠️ Обязательный</div>' : ''}
+                <div class="quest-title">${quest.title}</div>
+                <div class="quest-desc">${quest.desc}</div>
+                <div class="quest-reward">
+                    <i class="fas fa-plus-circle"></i> ${rewardText}
+                </div>
+                <button class="quest-btn ${quest.completed ? 'completed' : ''}" 
+                        data-attribute="${quest.attribute}" 
+                        data-points="${quest.points}"
+                        data-coin="${quest.coinReward}"
+                        data-index="${index}">
+                    ${quest.completed ? 'Выполнено!' : 'Выполнить'}
+                </button>
+            `;
+            return questCard;
+        }
+        
+        function generateWeeklyQuest() {
+            if (gameState.weeklyQuest) {
+                weeklyQuestTitle.textContent = gameState.weeklyQuest.title;
+                weeklyQuestDesc.textContent = gameState.weeklyQuest.desc;
+                weeklyQuestBtn.textContent = gameState.weeklyQuest.completed ? 'Выполнено!' : 'Выполнить';
+                weeklyQuestBtn.classList.toggle('completed', gameState.weeklyQuest.completed);
+                return;
+            }
+            
+            const randomIndex = Math.floor(Math.random() * weeklyQuests.length);
+            gameState.weeklyQuest = {
+                ...weeklyQuests[randomIndex],
+                completed: false
+            };
+            
+            weeklyQuestTitle.textContent = gameState.weeklyQuest.title;
+            weeklyQuestDesc.textContent = gameState.weeklyQuest.desc;
+            weeklyQuestBtn.textContent = 'Выполнить';
+            weeklyQuestBtn.classList.remove('completed');
+            
+            saveGame();
+        }
+        
+        function addPoints(attribute, points, questCard, questIndex, coinReward) {
+            const multiplier = new Date().getDay() === 0 ? 2 : 1;
+            let actualPoints = points * multiplier;
+            actualPoints = Math.round(actualPoints * gameState.expMultiplier);
+            
+            if (attribute === 'all') {
+                Object.keys(gameState.attributes).forEach(attr => {
+                    gameState.attributes[attr] += actualPoints;
+                    if (gameState.attributes[attr] > gameState.maxAttributeValue) {
+                        gameState.attributes[attr] = gameState.maxAttributeValue;
+                    }
+                });
+            } else {
+                gameState.attributes[attribute] += actualPoints;
+                if (gameState.attributes[attribute] > gameState.maxAttributeValue) {
+                    gameState.attributes[attribute] = gameState.maxAttributeValue;
+                }
+            }
+            
+            gameState.totalPoints += actualPoints;
+            gameState.currentPoints += actualPoints;
+            
+            if (coinReward) {
+                gameState.coins += 1;
+                updateCoinsDisplay();
+                animateCoin(questCard.querySelector('.quest-btn'));
+                addEvent(`🪙 Получена монета за выполнение квеста`, 'info');
+                showNotification('🪙 Монета получена!', 'За выполнение квеста', 'info');
+            }
+            
+            gameState.dailyQuests[questIndex].completed = true;
+            
+            if (attribute === 'all') {
+                Object.keys(gameState.attributes).forEach(attr => {
+                    gameState.weeklyStats[attr].points += actualPoints;
+                });
+            } else {
+                gameState.weeklyStats[attribute].points += actualPoints;
+                gameState.weeklyStats[attribute].actions.push(gameState.dailyQuests[questIndex].title);
+            }
+            
+            saveGame();
+            addEvent(`✅ Выполнен квест: "${gameState.dailyQuests[questIndex].title}"`, 'success');
+            showNotification('✅ Квест выполнен!', `+${actualPoints} к ${getAttributeName(attribute)}`, 'success');
+            
+            while (gameState.currentPoints >= gameState.pointsToNextLevel) {
+                gameState.currentPoints -= gameState.pointsToNextLevel;
+                gameState.level++;
+                gameState.pointsToNextLevel = calculatePointsToNextLevel();
+                levelElement.classList.add('glowing');
+                levelElement.style.animation = 'level-up 0.5s ease-in-out';
+                setTimeout(() => {
+                    levelElement.classList.remove('glowing');
+                    levelElement.style.animation = '';
+                }, 2000);
+                addEvent(`🎉 Повышение уровня: ${gameState.level}`, 'success');
+                showNotification('🎉 Уровень повышен!', `Поздравляем с достижением ${gameState.level} уровня!`, 'success');
+            }
+            
+            questCard.classList.add('completed');
+            setTimeout(() => {
+                questCard.remove();
+            }, 500);
+            
+            setTimeout(() => {
+                if (attributeCards[attribute]) {
+                    attributeCards[attribute].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    attributeCards[attribute].classList.add('highlight');
+                    setTimeout(() => {
+                        attributeCards[attribute].classList.remove('highlight');
+                    }, 1500);
+                }
+            }, 600);
+            
+            updateStats();
+            saveGame();
+            checkAllQuestsCompleted();
+        }
+        
+        function completeWeeklyQuest() {
+            Object.keys(gameState.attributes).forEach(attr => {
+                gameState.attributes[attr] += 2;
+                if (gameState.attributes[attr] > gameState.maxAttributeValue) {
+                    gameState.attributes[attr] = gameState.maxAttributeValue;
+                }
+            });
+            
+            gameState.totalPoints += 10;
+            gameState.currentPoints += 10;
+            gameState.weeklyQuest.completed = true;
+            gameState.coins += 3;
+            updateCoinsDisplay();
+            animateCoin(weeklyQuestBtn);
+            
+            while (gameState.currentPoints >= gameState.pointsToNextLevel) {
+                gameState.currentPoints -= gameState.pointsToNextLevel;
+                gameState.level++;
+                gameState.pointsToNextLevel = calculatePointsToNextLevel();
+            }
+            
+            weeklyQuestBtn.textContent = 'Выполнено!';
+            weeklyQuestBtn.classList.add('completed');
+            
+            saveGame();
+            updateStats();
+            
+            weeklyQuestCard.classList.add('glowing');
+            setTimeout(() => {
+                weeklyQuestCard.classList.remove('glowing');
+            }, 2000);
+            
+            addEvent(`🌟 Выполнен еженедельный квест: "${gameState.weeklyQuest.title}"`, 'success');
+            showNotification('🌟 Успех!', 'Еженедельный квест выполнен!', 'success');
+        }
+        
+        function showStatusModal() {
+            statusModal.style.display = 'flex';
+        }
+        
+        function assignProfession() {
+            let highestAttribute = 'strength';
+            let highestValue = gameState.attributes.strength;
+            
+            Object.keys(gameState.attributes).forEach(attr => {
+                if (gameState.attributes[attr] > highestValue) {
+                    highestValue = gameState.attributes[attr];
+                    highestAttribute = attr;
+                }
+            });
+            
+            let profession = '';
+            switch (highestAttribute) {
+                case 'strength': profession = 'Качок'; break;
+                case 'agility': profession = 'Атлет'; break;
+                case 'perception': profession = 'Мудрец'; break;
+                case 'stamina': profession = 'Стайер'; break;
+                case 'intelligence': profession = 'Интеллектуал'; break;
+                default: profession = 'Эксперт';
+            }
+            
+            gameState.profession = profession;
+            saveGame();
+            professionMessage.textContent = `Поздравляем! Вам присвоена профессия: ${profession}`;
+            professionModal.style.display = 'flex';
+            addEvent(`🎓 Получена профессия: ${profession}`, 'success');
+            showNotification('🎓 Новая профессия!', `Вам присвоена профессия: ${profession}`, 'success');
+        }
+        
+        function showNotification(title, content, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            const icon = type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : type === 'danger' ? 'times-circle' : 'info-circle';
+            notification.innerHTML = `
+                <div class="notification-title">
+                    <i class="fas fa-${icon}"></i>
+                    ${title}
+                </div>
+                <div class="notification-content">${content}</div>
+            `;
+            notificationsContainer.appendChild(notification);
+            setTimeout(() => {
+                notification.remove();
+            }, 3500);
+        }
+        
+        function addEvent(content, type = 'info') {
+            gameState.events.unshift({
+                content: content,
+                type: type,
+                timestamp: Date.now()
+            });
+            if (gameState.events.length > 20) {
+                gameState.events.pop();
+            }
+            saveGame();
+            renderEvents();
+        }
+        
+        function renderEvents() {
+            eventsList.innerHTML = '';
+            gameState.events.forEach(event => {
+                const eventItem = document.createElement('div');
+                eventItem.className = `event-item ${event.type}`;
+                const time = new Date(event.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const icon = event.type === 'success' ? 'check' : event.type === 'warning' ? 'exclamation' : event.type === 'danger' ? 'times' : 'info';
+                eventItem.innerHTML = `
+                    <div class="event-icon"><i class="fas fa-${icon}"></i></div>
+                    <div class="event-content">${event.content}</div>
+                    <div class="event-time">${time}</div>
+                `;
+                eventsList.appendChild(eventItem);
+            });
+        }
+        
+        function animateCoin(startElement) {
+            const coin = document.createElement('div');
+            coin.innerHTML = '🪙';
+            coin.style.cssText = 'position:fixed;z-index:1000;font-size:20px;';
+            const startRect = startElement.getBoundingClientRect();
+            const walletRect = walletElement.getBoundingClientRect();
+            const sx = startRect.left + startRect.width / 2;
+            const sy = startRect.top + startRect.height / 2;
+            const ex = walletRect.left + walletRect.width / 2;
+            const ey = walletRect.top + walletRect.height / 2;
+            coin.style.left = `${sx}px`;
+            coin.style.top = `${sy}px`;
+            coin.style.setProperty('--tx', `${ex - sx}px`);
+            coin.style.setProperty('--ty', `${ey - sy}px`);
+            coin.style.transform = 'translate(-50%, -50%)';
+            coin.style.animation = 'fly-coin 1s forwards';
+            document.body.appendChild(coin);
+            setTimeout(() => coin.remove(), 1000);
+        }
+        
+        function resetQuests() {
+            gameState.dailyQuests = [];
+            gameState.replaceCount = gameState.maxReplaceCount;
+            gameState.mandatoryQuestIndex = -1;
+            generateDailyQuests();
+            saveGame();
+            addEvent('🔄 Обновлены ежедневные квесты', 'info');
+            showNotification('🔄 Обновление!', 'Появились новые ежедневные квесты', 'info');
+        }
+        
+        function resetWeeklyQuest() {
+            gameState.weeklyQuest = null;
+            generateWeeklyQuest();
+            setWeeklyResetTime();
+        }
+        
+        function showWeeklyReport() {
+            weekReport.style.display = 'block';
+            let reportHTML = '<ul>';
+            let totalPoints = 0;
+            Object.keys(gameState.weeklyStats).forEach(attr => {
+                if (gameState.weeklyStats[attr].points > 0) {
+                    totalPoints += gameState.weeklyStats[attr].points;
+                    reportHTML += `<li><b>${getAttributeName(attr)}</b>: +${gameState.weeklyStats[attr].points} очков`;
+                    if (gameState.weeklyStats[attr].actions.length > 0) {
+                        reportHTML += `<ul>`;
+                        gameState.weeklyStats[attr].actions.forEach(action => {
+                            reportHTML += `<li>${action}</li>`;
+                        });
+                        reportHTML += `</ul>`;
+                    }
+                    reportHTML += `</li>`;
+                }
+            });
+            reportHTML += `</ul>`;
+            reportHTML += `<p><b>Итого за неделю</b>: +${totalPoints} очков характеристик</p>`;
+            reportHTML += `<p>Так держать! Продолжайте в том же духе!</p>`;
+            weekReportContent.innerHTML = reportHTML;
+            Object.keys(gameState.weeklyStats).forEach(attr => {
+                gameState.weeklyStats[attr] = { points: 0, actions: [] };
+            });
+            saveGame();
+            addEvent(`📊 Недельный отчет: +${totalPoints} очков характеристик`, 'info');
+            showNotification('📊 Недельный отчет готов!', `Вы получили +${totalPoints} очков характеристик`, 'info');
+        }
+        
+        function checkMandatoryQuest() {
+            const mandatoryQuest = gameState.dailyQuests[gameState.mandatoryQuestIndex];
+            if (mandatoryQuest && !mandatoryQuest.completed && !gameState.noMandatoryPenalty) {
+                const penaltyMultiplier = new Date().getDay() === 0 ? 2 : 1;
+                let actualPoints = penaltyMultiplier;
+                actualPoints = Math.round(actualPoints * gameState.expMultiplier);
+                punishmentMessage.textContent = `Вы не выполнили обязательный квест! Ваше наказание: -${penaltyMultiplier} ко всем характеристикам.`;
+                punishmentModal.style.display = 'flex';
+                Object.keys(gameState.attributes).forEach(attr => {
+                    gameState.attributes[attr] = Math.max(1, gameState.attributes[attr] - actualPoints);
+                });
+                saveGame();
+                updateStats();
+                addEvent(`⚠️ Штраф: не выполнен обязательный квест`, 'danger');
+                showNotification('⚠️ Штраф!', 'Вы не выполнили обязательный квест', 'danger');
+            }
+            checkAllQuestsCompleted();
+        }
+        
+        // ===== АДМИН-ПАНЕЛЬ =====
+        const adminToggle = document.getElementById('adminToggle');
+        const adminPanel = document.getElementById('adminPanel');
+        const adminClose = document.getElementById('adminClose');
+        const adminPass = document.getElementById('adminPass');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminContent = document.getElementById('adminContent');
+        
+        function updateAdminDisplay() {
+            document.getElementById('adminLevel').textContent = gameState.level;
+            document.getElementById('adminCoins').textContent = gameState.coins;
+            const disc = disciplineLevels[gameState.disciplineLevel];
+            document.getElementById('adminDiscipline').textContent = `${gameState.consecutiveDays}/${disc.days || 7}`;
+        }
+        
+        adminToggle.addEventListener('click', () => {
+            adminPanel.classList.toggle('open');
+        });
+        
+        adminClose.addEventListener('click', () => {
+            adminPanel.classList.remove('open');
+        });
+        
+        adminLoginBtn.addEventListener('click', () => {
+            if (adminPass.value === '555666') {
+                adminContent.style.display = 'block';
+                updateAdminDisplay();
+                adminPass.value = '';
+                adminLoginBtn.textContent = '✅ Вход выполнен';
+                setTimeout(() => {
+                    adminLoginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Войти';
+                }, 1500);
+            } else {
+                alert('Неверный пароль!');
+            }
+        });
+        
+        document.getElementById('adminSetAttrs').addEventListener('click', () => {
+            const s = parseInt(document.getElementById('adminStr').value);
+            const a = parseInt(document.getElementById('adminAgi').value);
+            const p = parseInt(document.getElementById('adminPer').value);
+            const st = parseInt(document.getElementById('adminSta').value);
+            const i = parseInt(document.getElementById('adminInt').value);
+            if (!isNaN(s) && s >= 1) gameState.attributes.strength = Math.min(gameState.maxAttributeValue, s);
+            if (!isNaN(a) && a >= 1) gameState.attributes.agility = Math.min(gameState.maxAttributeValue, a);
+            if (!isNaN(p) && p >= 1) gameState.attributes.perception = Math.min(gameState.maxAttributeValue, p);
+            if (!isNaN(st) && st >= 1) gameState.attributes.stamina = Math.min(gameState.maxAttributeValue, st);
+            if (!isNaN(i) && i >= 1) gameState.attributes.intelligence = Math.min(gameState.maxAttributeValue, i);
+            saveGame();
+            updateStats();
+            showNotification('Админ', 'Характеристики обновлены', 'success');
+        });
+        
+        document.getElementById('adminSetCoins').addEventListener('click', () => {
+            const val = parseInt(document.getElementById('adminCoinsInput').value);
+            if (!isNaN(val) && val >= 0) {
+                gameState.coins = val;
+                updateCoinsDisplay();
+                saveGame();
+                updateAdminDisplay();
+                showNotification('Админ', 'Монеты обновлены', 'success');
+            }
+        });
+        
+        document.getElementById('adminSetLevel').addEventListener('click', () => {
+            const val = parseInt(document.getElementById('adminLevelInput').value);
+            if (!isNaN(val) && val >= 1) {
+                gameState.level = val;
+                gameState.currentPoints = 0;
+                gameState.pointsToNextLevel = calculatePointsToNextLevel();
+                saveGame();
+                updateStats();
+                updateAdminDisplay();
+                showNotification('Админ', 'Уровень установлен', 'success');
+            }
+        });
+        
+        document.getElementById('adminResetQuests').addEventListener('click', () => {
+            resetQuests();
+            completedAll.style.display = 'none';
+            showNotification('Админ', 'Квесты сброшены', 'info');
+        });
+        
+        document.getElementById('adminCompleteAll').addEventListener('click', () => {
+            gameState.dailyQuests.forEach((q, idx) => {
+                if (!q.completed) {
+                    const card = document.querySelector(`.quest-card[data-index="${idx}"]`);
+                    if (card) {
+                        const btn = card.querySelector('.quest-btn');
+                        const attr = btn.dataset.attribute;
+                        const pts = parseInt(btn.dataset.points);
+                        const coin = btn.dataset.coin === 'true';
+                        addPoints(attr, pts, card, idx, coin);
+                    }
+                }
+            });
+            showNotification('Админ', 'Все квесты завершены', 'success');
+        });
+        
+        function addChest(type) {
+            let msg = '';
+            switch(type) {
+                case 'common': gameState.coins += 10; msg = '+10 монет'; break;
+                case 'rare': gameState.coins += 25; msg = '+25 монет'; break;
+                case 'epic': gameState.coins += 50; msg = '+50 монет'; break;
+                case 'legendary': gameState.coins += 100; msg = '+100 монет'; break;
+            }
+            updateCoinsDisplay();
+            saveGame();
+            updateAdminDisplay();
+            showNotification('Сундук', `Добавлен ${type} сундук. ${msg}`, 'info');
+        }
+        
+        document.getElementById('adminChestCommon').addEventListener('click', () => addChest('common'));
+        document.getElementById('adminChestRare').addEventListener('click', () => addChest('rare'));
+        document.getElementById('adminChestEpic').addEventListener('click', () => addChest('epic'));
+        document.getElementById('adminChestLegendary').addEventListener('click', () => addChest('legendary'));
+        
+        document.getElementById('adminResetGame').addEventListener('click', () => {
+            if (confirm('Вы уверены, что хотите сбросить ВСЮ игру? Это удалит весь прогресс!')) {
+                localStorage.removeItem('gameState');
+                location.reload();
+            }
+        });
+        
+        // ===== ЗАМЕНА КВЕСТОВ (3 попытки) =====
+        function replaceQuest(questCard, questIndex) {
+            if (questIndex === gameState.mandatoryQuestIndex && !gameState.noMandatoryPenalty) {
+                alert('Этот квест обязательный! Его нельзя заменить.');
+                return;
+            }
+            
+            if (gameState.replaceCount <= 0) {
+                alert('У вас больше нет доступных замен квестов!');
+                return;
+            }
+            
+            const attribute = gameState.dailyQuests[questIndex].attribute;
+            const quests = questsDatabase[attribute];
+            const randomIndex = Math.floor(Math.random() * quests.length);
+            const baseQuest = quests[randomIndex];
+            
+            const difficultyMultiplier = 1 + (Math.floor(gameState.level / 10) * 0.1);
+            const adjustedCount = Math.round(baseQuest.base * difficultyMultiplier);
+            let desc = baseQuest.desc.replace('{count}', adjustedCount);
+            desc = desc.replace('{half}', Math.round(adjustedCount / 2));
+            const coinReward = Math.random() < 0.2;
+            
+            const newQuest = {
+                title: baseQuest.title,
+                desc: desc,
+                points: baseQuest.points,
+                attribute: attribute,
+                completed: false,
+                mandatory: false,
+                base: baseQuest.base,
+                adjustedCount: adjustedCount,
+                coinReward: coinReward
+            };
+            
+            gameState.dailyQuests[questIndex] = newQuest;
+            gameState.replaceCount--;
+            generateDailyQuests();
+            saveGame();
+            questsContainer.classList.remove('replace-mode');
+            replaceQuestBtn.classList.add('rotating');
+            setTimeout(() => {
+                replaceQuestBtn.classList.remove('rotating');
+            }, 1000);
+            addEvent(`🔁 Замена квеста: "${newQuest.title}"`, 'warning');
+            showNotification('🔁 Квест заменен!', `Новый квест: "${newQuest.title}"`, 'info');
+            updateReplaceCounter();
+        }
+        
+        // ===== НАСТРОЙКА СОБЫТИЙ =====
+        function setupEventListeners() {
+            startButton.addEventListener('click', function() {
+                this.classList.add('active');
+                setTimeout(() => {
+                    this.classList.remove('active');
+                    questsSection.scrollIntoView({ behavior: 'smooth' });
+                }, 300);
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (e.target && e.target.classList.contains('quest-btn') && !e.target.classList.contains('completed')) {
+                    const button = e.target;
+                    const questIndex = parseInt(button.dataset.index);
+                    confirmQuestMessage.textContent = `Вы подтверждаете, что завершили квест "${gameState.dailyQuests[questIndex].title}"?`;
+                    gameState.currentQuestIndex = questIndex;
+                    confirmQuestModal.style.display = 'flex';
+                }
+                
+                if (questsContainer.classList.contains('replace-mode') && 
+                    e.target.closest('.quest-card') && 
+                    !e.target.classList.contains('quest-btn')) {
+                    
+                    const questCard = e.target.closest('.quest-card');
+                    const questCards = Array.from(questsContainer.children);
+                    const questIndex = questCards.indexOf(questCard);
+                    
+                    replaceQuest(questCard, questIndex);
+                }
+            });
+            
+            replaceQuestBtn.addEventListener('click', function() {
+                if (gameState.replaceCount <= 0) {
+                    alert('У вас больше нет доступных замен квестов!');
+                    return;
+                }
+                replaceModalText.innerHTML = `У вас осталось <strong>${gameState.replaceCount}</strong> замен. Вы уверены, что хотите заменить квест?<br><br>Нажмите на любой квест, чтобы заменить его.`;
+                replaceConfirmModal.style.display = 'flex';
+            });
+            
+            confirmReplaceBtn.addEventListener('click', function() {
+                questsContainer.classList.add('replace-mode');
+                replaceConfirmModal.style.display = 'none';
+                showNotification('🔄 Режим замены', 'Нажмите на квест, чтобы заменить его', 'info');
+            });
+            
+            cancelReplaceBtn.addEventListener('click', function() {
+                replaceConfirmModal.style.display = 'none';
+            });
+            
+            weeklyQuestBtn.addEventListener('click', function() {
+                if (!gameState.weeklyQuest.completed) {
+                    completeWeeklyQuest();
+                }
+            });
+            
+            document.querySelectorAll('.modal-option[data-status]').forEach(option => {
+                option.addEventListener('click', function() {
+                    gameState.status = this.dataset.status;
+                    statusIndicator.textContent = gameState.status;
+                    statusIndicator.style.display = 'inline-block';
+                    statusModal.style.display = 'none';
+                    saveGame();
+                    addEvent(`🏷️ Установлен статус: ${gameState.status}`, 'info');
+                    showNotification('🏷️ Новый статус!', `Вы выбрали: ${gameState.status}`, 'info');
+                });
+            });
+            
+            document.getElementById('close-profession-modal').addEventListener('click', function() {
+                professionModal.style.display = 'none';
+            });
+            
+            document.getElementById('close-punishment-modal').addEventListener('click', function() {
+                punishmentModal.style.display = 'none';
+            });
+            
+            document.querySelectorAll('.modal-close').forEach(button => {
+                button.addEventListener('click', function() {
+                    statusModal.style.display = 'none';
+                    professionModal.style.display = 'none';
+                    replaceConfirmModal.style.display = 'none';
+                    punishmentModal.style.display = 'none';
+                    confirmQuestModal.style.display = 'none';
+                    attributeModal.style.display = 'none';
+                    achievementModal.style.display = 'none';
+                    shopItemModal.style.display = 'none';
+                    levelInfoModal.style.display = 'none';
+                });
+            });
+            
+            confirmQuestBtn.addEventListener('click', function() {
+                const questIndex = gameState.currentQuestIndex;
+                const questCard = document.querySelector(`.quest-card[data-index="${questIndex}"]`);
+                const button = questCard.querySelector('.quest-btn');
+                const attribute = button.dataset.attribute;
+                const points = parseInt(button.dataset.points);
+                const coinReward = button.dataset.coin === 'true';
+                button.textContent = 'Выполнено!';
+                button.classList.add('completed');
+                addPoints(attribute, points, questCard, questIndex, coinReward);
+                confirmQuestModal.style.display = 'none';
+            });
+            
+            cancelQuestBtn.addEventListener('click', function() {
+                confirmQuestModal.style.display = 'none';
+            });
+            
+            Object.keys(attributeCards).forEach(attr => {
+                attributeCards[attr].addEventListener('click', function() {
+                    attributeModalTitle.textContent = attributeCards[attr].querySelector('.attribute-name').textContent;
+                    attributeModalDesc.textContent = attributeDescriptions[attr];
+                    attributeModal.style.display = 'flex';
+                });
+            });
+            
+            document.getElementById('close-attribute-modal').addEventListener('click', function() {
+                attributeModal.style.display = 'none';
+            });
+            
+            Object.keys(achievementCards).forEach(type => {
+                achievementCards[type].addEventListener('click', function() {
+                    let title = '';
+                    let description = '';
+                    
+                    switch(type) {
+                        case 'status':
+                            title = 'Статус';
+                            if (gameState.level < 50) {
+                                description = `Необходимо достигнуть 50 уровня, чтобы открыть статус. Текущий уровень: ${gameState.level}`;
+                            } else {
+                                description = 'Выберите свой уникальный статус, который будет отражать ваш путь развития.';
+                            }
+                            break;
+                        case 'profession':
+                            title = 'Профессия';
+                            if (gameState.level < 75) {
+                                description = `Необходимо достигнуть 75 уровня, чтобы выбрать профессию. Текущий уровень: ${gameState.level}`;
+                            } else {
+                                description = 'Выберите профессию, которая определит вашу дальнейшую специализацию.';
+                            }
+                            break;
+                        case 'master':
+                            title = 'Мастер всех стихий';
+                            if (gameState.level < 150) {
+                                description = `Необходимо достигнуть 150 уровня, чтобы получить это достижение. Текущий уровень: ${gameState.level}`;
+                            } else {
+                                description = 'Человек, который совершил невозможное!';
+                            }
+                            break;
+                        case 'discipline':
+                            title = 'Дисциплина';
+                            const currentLevel = disciplineLevels[gameState.disciplineLevel];
+                            if (currentLevel.max) {
+                                description = "Вы - бог дисциплины! Продолжайте в том же духе!";
+                            } else {
+                                const nextLevel = disciplineLevels[gameState.disciplineLevel + 1];
+                                const daysToNext = nextLevel.days - (gameState.disciplineLevel === 0 ? 0 : disciplineLevels[gameState.disciplineLevel].days);
+                                description = `Выполняйте все ежедневные квесты ${daysToNext} дней подряд, чтобы стать ${nextLevel.title}.\n\nТекущая серия: ${gameState.consecutiveDays} дней`;
+                            }
+                            break;
+                    }
+                    
+                    achievementModalTitle.textContent = title;
+                    achievementModalDesc.textContent = description;
+                    achievementModal.style.display = 'flex';
+                });
+            });
+            
+            document.getElementById('close-achievement-modal').addEventListener('click', function() {
+                achievementModal.style.display = 'none';
+            });
+            
+            document.querySelectorAll('.shop-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const shopItem = this.closest('.shop-item');
+                    const type = shopItem.dataset.type;
+                    shopItemTitle.textContent = shopItem.querySelector('.shop-title').textContent;
+                    shopItemContent.textContent = `Внутри: ${chestDescriptions[type]}`;
+                    shopItemPrice.textContent = shopItem.querySelector('.shop-price span').textContent;
+                    shopItemPrice.dataset.type = type;
+                    shopItemModal.style.display = 'flex';
+                });
+            });
+            
+            confirmBuyBtn.addEventListener('click', function() {
+                const type = shopItemPrice.dataset.type;
+                const price = parseInt(document.querySelector(`.shop-item.${type} .shop-price span`).textContent);
+                
+                if (gameState.coins >= price) {
+                    gameState.coins -= price;
+                    gameState.chestsBought.push(type);
+                    
+                    switch(type) {
+                        case 'common':
+                            Object.keys(gameState.attributes).forEach(attr => {
+                                gameState.attributes[attr] += 3;
+                            });
+                            gameState.maxReplaceCount += 1;
+                            gameState.replaceCount = gameState.maxReplaceCount;
+                            break;
+                        case 'rare':
+                            Object.keys(gameState.attributes).forEach(attr => {
+                                gameState.attributes[attr] += 5;
+                            });
+                            gameState.tempBonuses.push({
+                                multiplier: 1.0,
+                                expires: Date.now() + 48 * 60 * 60 * 1000
+                            });
+                            gameState.maxDailyQuests += 1;
+                            gameState.maxReplaceCount += 1;
+                            gameState.replaceCount = gameState.maxReplaceCount;
+                            break;
+                        case 'epic':
+                            const attributes = Object.keys(gameState.attributes);
+                            const randomAttr = attributes[Math.floor(Math.random() * attributes.length)];
+                            gameState.attributes[randomAttr] += 50;
+                            gameState.maxDailyQuests += 1;
+                            gameState.maxReplaceCount += 2;
+                            gameState.replaceCount = gameState.maxReplaceCount;
+                            gameState.noMandatoryPenalty = true;
+                            gameState.tempBonuses.push({
+                                multiplier: 1.5,
+                                expires: Date.now() + 72 * 60 * 60 * 1000
+                            });
+                            break;
+                        case 'legendary':
+                            gameState.expMultiplier += 2.0;
+                            gameState.noMandatoryPenalty = true;
+                            gameState.maxDailyQuests += 2;
+                            gameState.maxReplaceCount = Infinity;
+                            gameState.replaceCount = Infinity;
+                            break;
+                    }
+                    
+                    document.querySelector(`.shop-item.${type}`).remove();
+                    updateCoinsDisplay();
+                    saveGame();
+                    updateStats();
+                    generateDailyQuests();
+                    shopItemModal.style.display = 'none';
+                    addEvent(`🎁 Куплен ${type} сундук`, 'info');
+                    showNotification('🎁 Сундук куплен!', `Вы получили: ${chestDescriptions[type]}`, 'success');
+                } else {
+                    alert(`У вас недостаточно монет L для этой покупки. Требуется: ${price}, у вас: ${gameState.coins}`);
+                }
+            });
+            
+            cancelBuyBtn.addEventListener('click', function() {
+                shopItemModal.style.display = 'none';
+            });
+            
+            walletElement.addEventListener('click', function() {
+                document.getElementById('shop-section').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            levelContainer.addEventListener('click', function() {
+                const pointsLeft = gameState.pointsToNextLevel - gameState.currentPoints;
+                levelInfoContent.textContent = `До следующего уровня осталось: ${pointsLeft} очков опыта`;
+                levelInfoModal.style.display = 'flex';
+            });
+            
+            levelProgressContainer.addEventListener('click', function() {
+                const pointsLeft = gameState.pointsToNextLevel - gameState.currentPoints;
+                levelInfoContent.textContent = `До следующего уровня осталось: ${pointsLeft} очков опыта`;
+                levelInfoModal.style.display = 'flex';
+            });
+            
+            document.getElementById('close-level-modal').addEventListener('click', function() {
+                levelInfoModal.style.display = 'none';
+            });
+            
+            document.querySelectorAll('.shop-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    if (!e.target.classList.contains('shop-btn')) {
+                        const type = this.dataset.type;
+                        shopItemTitle.textContent = this.querySelector('.shop-title').textContent;
+                        shopItemContent.textContent = `Внутри: ${chestDescriptions[type]}`;
+                        shopItemPrice.textContent = this.querySelector('.shop-price span').textContent;
+                        shopItemPrice.dataset.type = type;
+                        shopItemModal.style.display = 'flex';
+                        const chest = this.querySelector('.chest-icon i');
+                        if (chest) {
+                            chest.classList.add('chest-opening');
+                            setTimeout(() => chest.classList.remove('chest-opening'), 500);
+                        }
+                    }
+                });
+            });
+            
+            window.addEventListener('click', function(e) {
+                if (e.target === statusModal) statusModal.style.display = 'none';
+                if (e.target === professionModal) professionModal.style.display = 'none';
+                if (e.target === replaceConfirmModal) replaceConfirmModal.style.display = 'none';
+                if (e.target === punishmentModal) punishmentModal.style.display = 'none';
+                if (e.target === confirmQuestModal) confirmQuestModal.style.display = 'none';
+                if (e.target === attributeModal) attributeModal.style.display = 'none';
+                if (e.target === achievementModal) achievementModal.style.display = 'none';
+                if (e.target === shopItemModal) shopItemModal.style.display = 'none';
+                if (e.target === levelInfoModal) levelInfoModal.style.display = 'none';
+            });
+        }
+        
+        function startTimers() {
+            setInterval(() => {
+                const now = Date.now();
+                const timeLeft = gameState.questResetTime - now;
+                
+                if (timeLeft < 0) {
+                    checkMandatoryQuest();
+                    resetQuests();
+                    setQuestResetTime();
+                    completedAll.style.display = 'none';
+                }
+                
+                const seconds = Math.floor(timeLeft / 1000);
+                const hours = Math.floor(seconds / 3600);
+                const minutes = Math.floor((seconds % 3600) / 60);
+                const secs = seconds % 60;
+                timerElement.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+            
+            setInterval(() => {
+                const now = Date.now();
+                const timeLeft = gameState.weeklyResetTime - now;
+                
+                if (timeLeft < 0) {
+                    showWeeklyReport();
+                    resetWeeklyQuest();
+                    setWeeklyResetTime();
+                }
+                
+                const seconds = Math.floor(timeLeft / 1000);
+                const days = Math.floor(seconds / 86400);
+                const hours = Math.floor((seconds % 86400) / 3600);
+                const minutes = Math.floor((seconds % 3600) / 60);
+                const secs = seconds % 60;
+                weeklyTimerElement.textContent = `${days}д ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+        
+        function initGame() {
+            loadGame();
+            checkSundayBonus();
+            setupEventListeners();
+            startTimers();
+            generateDailyQuests();
+            generateWeeklyQuest();
+            updateStats();
+            updateReplaceCounter();
+            updateCoinsDisplay();
+            renderEvents();
+        }
+        
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
+<!-- ===================================================== -->
+<!-- ЗАМЕНА ЗАДАНИЙ - ГАРАНТИРОВАННО РАБОТАЕТ -->
+<!-- ===================================================== -->
+<script>
+(function() {
+    console.log('🔄 ЗАПУСК...');
+    
+    // === ЖДЁМ ПОЛНОЙ ЗАГРУЗКИ ===
+    function waitForGame() {
+        if (typeof window.gameState === 'undefined' || window.gameState === null) {
+            console.log('⏳ Ждём gameState...');
+            setTimeout(waitForGame, 300);
+            return;
+        }
+        
+        if (typeof window.gameState.dailyQuests === 'undefined') {
+            console.log('⏳ Ждём dailyQuests...');
+            setTimeout(waitForGame, 300);
+            return;
+        }
+        
+        console.log('✅ gameState загружен');
+        startReplaceSystem();
+    }
+    
+    function startReplaceSystem() {
+        // === УБЕЖДАЕМСЯ ЧТО replaceCount ЕСТЬ ===
+        if (window.gameState.replaceCount === undefined || window.gameState.replaceCount === null) {
+            window.gameState.replaceCount = 3;
+            console.log('🔄 Установлен replaceCount = 3');
+        }
+        
+        // === ДОБАВЛЯЕМ/ОБНОВЛЯЕМ СЧЁТЧИК ===
+        function addOrUpdateCounter() {
+            var header = document.querySelector('.quests-title-container');
+            if (!header) {
+                console.log('⏳ Ждём заголовок...');
+                setTimeout(addOrUpdateCounter, 300);
+                return;
+            }
+            
+            // Удаляем старый
+            var old = document.getElementById('replace-counter-display');
+            if (old) old.remove();
+            
+            // Создаём новый
+            var span = document.createElement('span');
+            span.className = 'replace-counter';
+            span.id = 'replace-counter-display';
+            span.innerHTML = 'Замен: <span id="replace-count">' + window.gameState.replaceCount + '</span>';
+            header.appendChild(span);
+            
+            updateCounterColor();
+            console.log('✅ Счётчик добавлен: ' + window.gameState.replaceCount);
+        }
+        
+        // === ОБНОВЛЕНИЕ СЧЁТЧИКА ===
+        function updateCounterColor() {
+            var counter = document.getElementById('replace-count');
+            if (!counter) {
+                console.log('⚠️ Счётчик не найден');
+                return;
+            }
+            
+            var count = window.gameState.replaceCount;
+            counter.textContent = count;
+            console.log('📊 Счётчик обновлён: ' + count);
+            
+            if (count <= 0) {
+                counter.style.color = '#ff4444';
+                var btn = document.getElementById('replace-quest-btn');
+                if (btn) {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.4';
+                    btn.title = 'Нет замен';
+                }
+            } else {
+                counter.style.color = '#00c9ff';
+                var btn = document.getElementById('replace-quest-btn');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                    btn.title = 'Заменить квест';
+                }
+            }
+        }
+        
+        // === СОХРАНЕНИЕ ===
+        function saveGame() {
+            try {
+                localStorage.setItem('gameState', JSON.stringify(window.gameState));
+                if (typeof window.saveGame === 'function') {
+                    window.saveGame();
+                }
+            } catch(e) {
+                console.warn('⚠️ Ошибка сохранения:', e);
+            }
+        }
+        
+        // === ЗАМЕНА КВЕСТА ===
+        function replaceQuest(index) {
+            var quest = window.gameState.dailyQuests[index];
+            if (!quest) return false;
+            
+            if (quest.mandatory) {
+                alert('⚠️ Обязательный квест нельзя заменить!');
+                return false;
+            }
+            
+            if (window.gameState.replaceCount <= 0) {
+                alert('❌ Нет замен!');
+                return false;
+            }
+            
+            var attr = quest.attribute;
+            var db = window.questsDatabase[attr];
+            if (!db) {
+                alert('❌ Ошибка базы квестов');
+                return false;
+            }
+            
+            // Выбираем случайный квест
+            var randIdx = Math.floor(Math.random() * db.length);
+            var base = db[randIdx];
+            
+            var level = window.gameState.level || 1;
+            var mult = 1 + (Math.floor(level / 10) * 0.1);
+            var count = Math.round(base.base * mult);
+            var desc = base.desc.replace('{count}', count);
+            desc = desc.replace('{half}', Math.round(count / 2));
+            var coinReward = Math.random() < 0.2;
+            
+            var newQuest = {
+                title: base.title,
+                desc: desc,
+                points: base.points,
+                attribute: attr,
+                completed: false,
+                mandatory: false,
+                base: base.base,
+                adjustedCount: count,
+                coinReward: coinReward
+            };
+            
+            // === ЗАМЕНЯЕМ ===
+            window.gameState.dailyQuests[index] = newQuest;
+            
+            // === ОТНИМАЕМ ЗАМЕНУ ===
+            window.gameState.replaceCount--;
+            console.log('🔽 Осталось замен: ' + window.gameState.replaceCount);
+            
+            // === СОХРАНЯЕМ ===
+            saveGame();
+            
+            // === ОБНОВЛЯЕМ СЧЁТЧИК ===
+            updateCounterColor();
+            
+            // === ПЕРЕРИСОВЫВАЕМ КВЕСТЫ ===
+            if (typeof window.generateDailyQuests === 'function') {
+                window.generateDailyQuests();
+            } else {
+                // Если нет функции - просто обновляем текст
+                var container = document.getElementById('quests-container');
+                if (container) {
+                    container.innerHTML = '';
+                    window.gameState.dailyQuests.forEach(function(q, idx) {
+                        var card = document.createElement('div');
+                        card.className = 'quest-card';
+                        card.dataset.index = idx;
+                        if (q.mandatory) card.classList.add('mandatory-quest');
+                        var reward = q.mandatory ? 'Избежит наказания' : '+' + q.points + ' к ' + getAttributeName(q.attribute);
+                        if (q.coinReward) reward += ' +1 L';
+                        card.innerHTML = `
+                            ${q.mandatory ? '<div class="mandatory-label">⚠️ Обязательный</div>' : ''}
+                            <div class="quest-title">${q.title}</div>
+                            <div class="quest-desc">${q.desc}</div>
+                            <div class="quest-reward"><i class="fas fa-plus-circle"></i> ${reward}</div>
+                            <button class="quest-btn ${q.completed ? 'completed' : ''}" data-attribute="${q.attribute}" data-points="${q.points}" data-coin="${q.coinReward}" data-index="${idx}">${q.completed ? 'Выполнено!' : 'Выполнить'}</button>
+                        `;
+                        container.appendChild(card);
+                    });
+                }
+            }
+            
+            alert('✅ Квест заменён!\nНовое задание: "' + newQuest.title + '"\nОсталось замен: ' + window.gameState.replaceCount);
+            
+            // Выходим из режима
+            var container = document.getElementById('quests-container');
+            if (container) container.classList.remove('replace-mode');
+            var btn = document.getElementById('replace-quest-btn');
+            if (btn) btn.classList.remove('active');
+            
+            return true;
+        }
+        
+        // === НАСТРАИВАЕМ КНОПКУ ===
+        function setupButton() {
+            var replaceBtn = document.getElementById('replace-quest-btn');
+            if (!replaceBtn) {
+                console.log('⏳ Ждём кнопку...');
+                setTimeout(setupButton, 300);
+                return;
+            }
+            
+            var isReplaceMode = false;
+            var container = document.getElementById('quests-container');
+            
+            replaceBtn.onclick = function(e) {
+                e.stopPropagation();
+                
+                if (window.gameState.replaceCount <= 0) {
+                    alert('❌ У вас больше нет замен!');
+                    return;
+                }
+                
+                isReplaceMode = !isReplaceMode;
+                
+                if (isReplaceMode) {
+                    container.classList.add('replace-mode');
+                    replaceBtn.classList.add('active');
+                    alert('🔄 Нажмите на любой квест (кроме обязательного)');
+                } else {
+                    container.classList.remove('replace-mode');
+                    replaceBtn.classList.remove('active');
+                }
+            };
+            
+            // === КЛИК ПО КВЕСТУ ===
+            document.addEventListener('click', function(e) {
+                if (!isReplaceMode) return;
+                
+                var card = e.target.closest('.quest-card');
+                if (!card) return;
+                if (e.target.classList.contains('quest-btn')) return;
+                
+                var index = parseInt(card.dataset.index);
+                if (isNaN(index)) return;
+                
+                replaceQuest(index);
+                
+                // Выходим из режима
+                isReplaceMode = false;
+                container.classList.remove('replace-mode');
+                replaceBtn.classList.remove('active');
+            });
+            
+            console.log('✅ Кнопка настроена');
+        }
+        
+        // === ПОЛУЧАЕМ ИМЯ АТРИБУТА ===
+        function getAttributeName(attr) {
+            var names = {
+                strength: 'Силе',
+                agility: 'Ловкости',
+                perception: 'Восприятию',
+                stamina: 'Выносливости',
+                intelligence: 'Интеллекту',
+                all: 'всем характеристикам'
+            };
+            return names[attr] || attr;
+        }
+        
+        // === ЗАПУСКАЕМ ===
+        addOrUpdateCounter();
+        setupButton();
+        
+        // Обновляем счётчик каждые 2 секунды (на случай если что-то сбросится)
+        setInterval(function() {
+            updateCounterColor();
+        }, 2000);
+        
+        console.log('✅ СИСТЕМА ЗАМЕНЫ ГОТОВА!');
+        console.log('📊 Замен: ' + window.gameState.replaceCount);
+    }
+    
+    // === ЗАПУСК ===
+    if (document.readyState === 'complete') {
+        setTimeout(waitForGame, 300);
+    } else {
+        window.onload = function() {
+            setTimeout(waitForGame, 300);
+        };
+    }
+    
+})();
+</script>
+
+<style>
+    .replace-counter {
+        font-size: 0.8rem;
+        color: #aaa;
+        background: rgba(0, 201, 255, 0.1);
+        padding: 4px 14px;
+        border-radius: 20px;
+        margin-left: 10px;
+        border: 1px solid rgba(0, 201, 255, 0.3);
+        white-space: nowrap;
+    }
+    
+    .replace-counter span {
+        font-weight: bold;
+        font-size: 1rem;
+    }
+    
+    #quests-container.replace-mode .quest-card {
+        cursor: pointer;
+        border: 2px dashed #00c9ff !important;
+        background: rgba(0, 201, 255, 0.05);
+    }
+    
+    #quests-container.replace-mode .quest-card:hover {
+        box-shadow: 0 0 30px rgba(0, 201, 255, 0.3) !important;
+    }
+    
+    #quests-container.replace-mode .quest-card.mandatory-quest {
+        border-color: rgba(255,50,50,0.5) !important;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+    
+    #replace-quest-btn.active {
+        background: #00c9ff !important;
+        color: #0a0a0a !important;
+        transform: rotate(45deg) !important;
+        box-shadow: 0 0 25px rgba(0, 201, 255, 0.6) !important;
+    }
+</style>
